@@ -1,0 +1,1084 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>移动 Token 智能导购助手</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+            background: #f5f7fb;
+            color: #1f2937;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .app {
+            display: flex;
+            height: 100vh;
+        }
+
+        /* 左侧侧边栏 */
+        .sidebar {
+            width: 250px;
+            background: #172033;
+            color: white;
+            padding: 24px 16px;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            font-size: 19px;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .new-chat {
+            width: 100%;
+            padding: 12px;
+            background: #34445f;
+            color: white;
+            border: 1px solid #52627c;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .new-chat:hover {
+            background: #435675;
+        }
+
+        .sidebar-tip {
+            margin-top: auto;
+            font-size: 12px;
+            line-height: 1.8;
+            color: #aab5c7;
+        }
+
+        /* 主聊天区域 */
+        .main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .header {
+            height: 66px;
+            flex-shrink: 0;
+            background: white;
+            border-bottom: 1px solid #e8ebf0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+        }
+
+        .header-title {
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        .status {
+            font-size: 12px;
+            color: #16a34a;
+        }
+
+        /* 消息列表 */
+        .messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 30px 20px;
+        }
+
+        .message-list {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .welcome {
+            text-align: center;
+            margin: 90px auto 40px;
+        }
+
+        .welcome h1 {
+            font-size: 27px;
+            margin-bottom: 14px;
+        }
+
+        .welcome p {
+            color: #6b7280;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .message {
+            display: flex;
+            margin-bottom: 24px;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .message.user {
+            flex-direction: row-reverse;
+        }
+
+        .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .assistant .avatar {
+            background: #dceafe;
+            color: #2563eb;
+        }
+
+        .user .avatar {
+            background: #d1fae5;
+            color: #047857;
+        }
+
+        .bubble {
+            max-width: 78%;
+            padding: 15px 18px;
+            border-radius: 12px;
+            font-size: 14px;
+            line-height: 1.85;
+            overflow-wrap: anywhere;
+            white-space: normal;
+        }
+
+        .assistant .bubble {
+            background: white;
+            border: 1px solid #e8ebf0;
+        }
+
+        .user .bubble {
+            background: #2563eb;
+            color: white;
+            white-space: pre-wrap;
+        }
+
+        /* Markdown 样式 */
+        .bubble h1,
+        .bubble h2,
+        .bubble h3 {
+            margin: 12px 0 8px;
+            line-height: 1.5;
+        }
+
+        .bubble h1 {
+            font-size: 20px;
+        }
+
+        .bubble h2 {
+            font-size: 17px;
+        }
+
+        .bubble h3 {
+            font-size: 15px;
+        }
+
+        .bubble p {
+            margin: 6px 0;
+        }
+
+        .bubble strong {
+            font-weight: 700;
+        }
+
+        .bubble em {
+            font-style: italic;
+        }
+
+        .bubble ul,
+        .bubble ol {
+            padding-left: 24px;
+            margin: 8px 0;
+        }
+
+        .bubble li {
+            margin: 4px 0;
+        }
+
+        .bubble blockquote {
+            border-left: 3px solid #93c5fd;
+            padding-left: 12px;
+            margin: 10px 0;
+            color: #64748b;
+        }
+
+        .bubble code {
+            background: #f1f5f9;
+            color: #334155;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-family: Consolas, monospace;
+            font-size: 13px;
+        }
+
+        .bubble pre {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 12px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 10px 0;
+            white-space: pre;
+        }
+
+        .bubble pre code {
+            background: transparent;
+            color: inherit;
+            padding: 0;
+            font-size: 13px;
+        }
+
+        .loading {
+            color: #6b7280;
+            font-size: 13px;
+            margin: 10px 0 20px 48px;
+        }
+
+        /* 输入区域 */
+        .input-area {
+            background: white;
+            border-top: 1px solid #e8ebf0;
+            padding: 20px;
+            flex-shrink: 0;
+        }
+
+        .input-box {
+            max-width: 850px;
+            margin: 0 auto;
+            display: flex;
+            gap: 12px;
+            align-items: flex-end;
+            border: 1px solid #dce1e9;
+            border-radius: 13px;
+            padding: 10px;
+            background: white;
+        }
+
+        .input-box textarea {
+            flex: 1;
+            resize: none;
+            border: none;
+            outline: none;
+            font-family: inherit;
+            font-size: 14px;
+            line-height: 1.7;
+            padding: 8px;
+            min-height: 42px;
+            max-height: 130px;
+        }
+
+        .send-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            padding: 11px 22px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .send-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .send-btn:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+        }
+
+        .input-tip {
+            max-width: 850px;
+            margin: 10px auto 0;
+            text-align: center;
+            color: #9ca3af;
+            font-size: 11px;
+        }
+
+        @media (max-width: 700px) {
+            .sidebar {
+                display: none;
+            }
+
+            .header {
+                padding: 0 16px;
+            }
+
+            .messages {
+                padding: 20px 12px;
+            }
+
+            .bubble {
+                max-width: 88%;
+            }
+
+            .welcome {
+                margin-top: 60px;
+            }
+
+            .welcome h1 {
+                font-size: 22px;
+            }
+
+            .input-area {
+                padding: 12px;
+            }
+        }
+        /* 套餐推荐卡片 */
+.recommendation-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+    width: 100%;
+}
+
+.plan-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 16px;
+    min-width: 0;
+}
+
+.plan-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.plan-name {
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.plan-status {
+    font-size: 11px;
+    color: #16a34a;
+    background: #dcfce7;
+    padding: 4px 8px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+.plan-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.plan-label {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.plan-price {
+    font-size: 24px;
+    font-weight: bold;
+    color: #2563eb;
+}
+
+.plan-mt {
+    font-size: 18px;
+    font-weight: bold;
+    color: #1e293b;
+}
+
+.plan-description {
+    border-top: 1px solid #e8ebf0;
+    padding-top: 12px;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+@media (max-width: 700px) {
+    .recommendation-list {
+        grid-template-columns: 1fr;
+    }
+}
+    </style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- 左侧侧边栏 -->
+    <aside class="sidebar">
+        <div class="logo">Mobile Token AI</div>
+
+        <button class="new-chat" id="newChatBtn">
+            + 新建对话
+        </button>
+
+        <div class="sidebar-tip">
+            移动 Token 智能导购助手<br>
+            基于 LangGraph + RAG<br>
+            为你提供套餐推荐与业务咨询
+        </div>
+    </aside>
+
+    <!-- 主区域 -->
+    <main class="main">
+
+        <header class="header">
+            <div class="header-title">
+                移动 Token 智能导购助手
+            </div>
+
+            <div class="status">
+                ● 智能助手在线
+            </div>
+        </header>
+
+        <!-- 消息区域 -->
+        <section class="messages" id="messages">
+            <div class="message-list" id="messageList">
+
+                <div class="welcome" id="welcome">
+                    <h1>你好，欢迎使用移动 Token 智能导购助手</h1>
+                    <p>
+                        我可以帮助你了解移动 Token 套餐、<br>
+                        根据预算推荐套餐，以及解答 MT 使用规则。
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 输入区域 -->
+        <footer class="input-area">
+
+            <div class="input-box">
+
+                <textarea
+                    id="question"
+                    placeholder="请输入你的问题，例如：我是25岁的大学生，预算100元，推荐什么套餐？"
+                    rows="1"
+                    maxlength="2000"
+                ></textarea>
+
+                <button
+                    class="send-btn"
+                    id="sendBtn"
+                >
+                    发送
+                </button>
+
+            </div>
+
+            <div class="input-tip">
+                AI生成内容仅供参考，具体套餐信息以中国移动官方页面为准。
+            </div>
+
+        </footer>
+
+    </main>
+
+</div>
+
+<script>
+
+    // ==========================
+    // 一、会话状态
+    // ==========================
+
+    let threadId = localStorage.getItem("mobile_token_thread_id");
+    let isLoading = false;
+
+    const questionInput = document.getElementById("question");
+    const sendBtn = document.getElementById("sendBtn");
+    const messageList = document.getElementById("messageList");
+    const messages = document.getElementById("messages");
+    const newChatBtn = document.getElementById("newChatBtn");
+
+
+    // ==========================
+    // 二、Markdown 行内解析
+    // ==========================
+
+    function renderInlineMarkdown(text, container) {
+
+        const pattern = /(\*\*[\s\S]+?\*\*|`[^`]+`|\*[^*\n]+\*)/g;
+
+        let lastIndex = 0;
+        let match;
+
+        while ((match = pattern.exec(text)) !== null) {
+
+            // 添加匹配内容前面的普通文本
+            if (match.index > lastIndex) {
+                container.appendChild(
+                    document.createTextNode(
+                        text.slice(lastIndex, match.index)
+                    )
+                );
+            }
+
+            const token = match[0];
+            let element;
+
+            if (token.startsWith("**")) {
+
+                element = document.createElement("strong");
+                element.textContent = token.slice(2, -2);
+
+            } else if (token.startsWith("`")) {
+
+                element = document.createElement("code");
+                element.textContent = token.slice(1, -1);
+
+            } else {
+
+                element = document.createElement("em");
+                element.textContent = token.slice(1, -1);
+
+            }
+
+            container.appendChild(element);
+            lastIndex = pattern.lastIndex;
+        }
+
+        // 添加最后剩余的普通文本
+        if (lastIndex < text.length) {
+            container.appendChild(
+                document.createTextNode(
+                    text.slice(lastIndex)
+                )
+            );
+        }
+    }
+
+
+    // ==========================
+    // 三、完整 Markdown 解析
+    // ==========================
+
+    function renderMarkdown(content, container) {
+
+        const lines = content.split("\n");
+
+        let paragraph = [];
+        let listElement = null;
+        let listType = null;
+        let inCodeBlock = false;
+        let codeLines = [];
+
+        // 输出段落
+        function flushParagraph() {
+
+            if (paragraph.length === 0) return;
+
+            const p = document.createElement("p");
+
+            paragraph.forEach((line, index) => {
+
+                if (index > 0) {
+                    p.appendChild(
+                        document.createElement("br")
+                    );
+                }
+
+                renderInlineMarkdown(line, p);
+            });
+
+            container.appendChild(p);
+            paragraph = [];
+        }
+
+        // 结束列表
+        function flushList() {
+            listElement = null;
+            listType = null;
+        }
+
+        // 创建代码块
+        function flushCodeBlock() {
+
+            const pre = document.createElement("pre");
+            const code = document.createElement("code");
+
+            code.textContent = codeLines.join("\n");
+
+            pre.appendChild(code);
+            container.appendChild(pre);
+
+            codeLines = [];
+        }
+
+        for (const line of lines) {
+
+            // 识别代码块开始或结束
+            if (line.trim().startsWith("```")) {
+
+                flushParagraph();
+                flushList();
+
+                if (inCodeBlock) {
+
+                    flushCodeBlock();
+                    inCodeBlock = false;
+
+                } else {
+
+                    inCodeBlock = true;
+
+                }
+
+                continue;
+            }
+
+            // 代码块内部内容
+            if (inCodeBlock) {
+                codeLines.push(line);
+                continue;
+            }
+
+            // 空行
+            if (line.trim() === "") {
+
+                flushParagraph();
+                flushList();
+
+                continue;
+            }
+
+            // 标题
+            const headingMatch = line.match(/^(#{1,3})\s+(.+)$/);
+
+            if (headingMatch) {
+
+                flushParagraph();
+                flushList();
+
+                const level = headingMatch[1].length;
+                const heading = document.createElement("h" + level);
+
+                renderInlineMarkdown(headingMatch[2], heading);
+                container.appendChild(heading);
+
+                continue;
+            }
+
+            // 引用块
+            if (line.trim().startsWith(">")) {
+
+                flushParagraph();
+                flushList();
+
+                const quote = document.createElement("blockquote");
+
+                const quoteText = line.trim().replace(/^>\s?/, "");
+
+                renderInlineMarkdown(quoteText, quote);
+                container.appendChild(quote);
+
+                continue;
+            }
+
+            // 无序列表
+            const unorderedMatch = line.match(/^\s*[-*+]\s+(.+)$/);
+
+            // 有序列表
+            const orderedMatch = line.match(/^\s*\d+[.)]\s+(.+)$/);
+
+            if (unorderedMatch || orderedMatch) {
+
+                flushParagraph();
+
+                const currentType = unorderedMatch ? "ul" : "ol";
+
+                if (listType !== currentType) {
+
+                    flushList();
+
+                    listElement = document.createElement(currentType);
+                    listType = currentType;
+
+                    container.appendChild(listElement);
+                }
+
+                const li = document.createElement("li");
+
+                const text = unorderedMatch
+                    ? unorderedMatch[1]
+                    : orderedMatch[1];
+
+                renderInlineMarkdown(text, li);
+                listElement.appendChild(li);
+
+                continue;
+            }
+
+            // 普通文本
+            flushList();
+            paragraph.push(line);
+        }
+
+        // 处理结尾内容
+        flushParagraph();
+        flushList();
+
+        // 如果代码块没有闭合，也正常显示
+        if (inCodeBlock) {
+            flushCodeBlock();
+        }
+    }
+
+
+    // ==========================
+    // 四、添加聊天消息
+    // ==========================
+
+    function addMessage(content, role, recommendations = []) {
+
+    const welcome = document.getElementById("welcome");
+
+    if (welcome) {
+        welcome.remove();
+    }
+
+    const message = document.createElement("div");
+    message.className = `message ${role}`;
+
+    const avatar = document.createElement("div");
+    avatar.className = "avatar";
+    avatar.textContent = role === "user" ? "我" : "AI";
+
+    const contentWrapper = document.createElement("div");
+    contentWrapper.style.maxWidth = "78%";
+    contentWrapper.style.minWidth = "0";
+
+    const bubble = document.createElement("div");
+    bubble.className = "bubble";
+
+    if (role === "assistant") {
+        renderMarkdown(String(content ?? ""), bubble);
+    } else {
+        bubble.textContent = String(content ?? "");
+    }
+
+    contentWrapper.appendChild(bubble);
+
+    // 只有存在真实套餐数据时才生成卡片
+    if (
+        role === "assistant" &&
+        Array.isArray(recommendations) &&
+        recommendations.length > 0
+    ) {
+
+        const list = document.createElement("div");
+        list.className = "recommendation-list";
+
+        recommendations.forEach(plan => {
+
+            const card = document.createElement("div");
+            card.className = "plan-card";
+
+            const header = document.createElement("div");
+            header.className = "plan-card-header";
+
+            const name = document.createElement("div");
+            name.className = "plan-name";
+            name.textContent = plan.name;
+
+            const status = document.createElement("span");
+            status.className = "plan-status";
+            status.textContent = plan.status;
+
+            header.appendChild(name);
+            header.appendChild(status);
+
+            const info = document.createElement("div");
+            info.className = "plan-info";
+
+            const priceBox = document.createElement("div");
+
+            const priceLabel = document.createElement("div");
+            priceLabel.className = "plan-label";
+            priceLabel.textContent = "套餐价格";
+
+            const price = document.createElement("div");
+            price.className = "plan-price";
+            price.textContent = `¥${plan.price}`;
+
+            priceBox.appendChild(priceLabel);
+            priceBox.appendChild(price);
+
+            const mtBox = document.createElement("div");
+
+            const mtLabel = document.createElement("div");
+            mtLabel.className = "plan-label";
+            mtLabel.textContent = "每月MT额度";
+
+            const mt = document.createElement("div");
+            mt.className = "plan-mt";
+            mt.textContent =
+                `${Number(plan.mt).toLocaleString("zh-CN")} MT`;
+
+            mtBox.appendChild(mtLabel);
+            mtBox.appendChild(mt);
+
+            info.appendChild(priceBox);
+            info.appendChild(mtBox);
+
+            const description = document.createElement("div");
+            description.className = "plan-description";
+            description.textContent = plan.description || "";
+
+            card.appendChild(header);
+            card.appendChild(info);
+            card.appendChild(description);
+
+            list.appendChild(card);
+        });
+
+        contentWrapper.appendChild(list);
+    }
+
+    message.appendChild(avatar);
+    message.appendChild(contentWrapper);
+
+    messageList.appendChild(message);
+
+    messages.scrollTop = messages.scrollHeight;
+
+    return bubble;
+}
+
+
+    // ==========================
+    // 五、显示加载状态
+    // ==========================
+
+    function showLoading() {
+
+        const loading = document.createElement("div");
+
+        loading.className = "loading";
+        loading.id = "loading";
+        loading.textContent = "AI 正在思考，请稍候...";
+
+        messageList.appendChild(loading);
+
+        messages.scrollTop = messages.scrollHeight;
+    }
+
+
+    function hideLoading() {
+
+        const loading = document.getElementById("loading");
+
+        if (loading) {
+            loading.remove();
+        }
+    }
+
+
+    // ==========================
+    // 六、发送消息
+    // ==========================
+
+    async function sendMessage() {
+
+        const question = questionInput.value.trim();
+
+        if (!question || isLoading) {
+            return;
+        }
+
+        // 展示用户消息
+        addMessage(question, "user");
+
+        questionInput.value = "";
+        questionInput.style.height = "42px";
+
+        isLoading = true;
+        sendBtn.disabled = true;
+        sendBtn.textContent = "处理中";
+
+        showLoading();
+
+        try {
+
+            const response = await fetch("/api/chat", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    question: question,
+                    thread_id: threadId
+                })
+
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+
+                throw new Error(
+                    data.detail || "请求失败，请稍后重试。"
+                );
+
+            }
+
+            // 保存后端返回的会话编号
+            threadId = data.thread_id;
+
+            localStorage.setItem(
+                "mobile_token_thread_id",
+                threadId
+            );
+
+            // 展示 AI 回答
+            addMessage(
+                data.answer,
+                "assistant",
+                data.recommendations || []
+            );
+
+        } catch (error) {
+
+            addMessage(
+                "请求出现异常：" + error.message,
+                "assistant"
+            );
+
+        } finally {
+
+            hideLoading();
+
+            isLoading = false;
+            sendBtn.disabled = false;
+            sendBtn.textContent = "发送";
+
+            questionInput.focus();
+
+        }
+    }
+
+
+    // ==========================
+    // 七、新建对话
+    // ==========================
+
+    function newChat() {
+
+        if (isLoading) {
+            return;
+        }
+
+        // 清除当前会话编号
+        threadId = null;
+
+        localStorage.removeItem(
+            "mobile_token_thread_id"
+        );
+
+        // 安全地清空消息区域
+        messageList.replaceChildren();
+
+        // 重新创建欢迎页面
+        const welcome = document.createElement("div");
+        welcome.className = "welcome";
+        welcome.id = "welcome";
+
+        const title = document.createElement("h1");
+        title.textContent = "你好，欢迎使用移动 Token 智能导购助手";
+
+        const description = document.createElement("p");
+
+        description.appendChild(
+            document.createTextNode(
+                "我可以帮助你了解移动 Token 套餐、"
+            )
+        );
+
+        description.appendChild(
+            document.createElement("br")
+        );
+
+        description.appendChild(
+            document.createTextNode(
+                "根据预算推荐套餐，以及解答 MT 使用规则。"
+            )
+        );
+
+        welcome.appendChild(title);
+        welcome.appendChild(description);
+
+        messageList.appendChild(welcome);
+
+        questionInput.value = "";
+        questionInput.style.height = "42px";
+        questionInput.focus();
+    }
+
+
+    // ==========================
+    // 八、事件绑定
+    // ==========================
+
+    sendBtn.addEventListener("click", sendMessage);
+
+    newChatBtn.addEventListener("click", newChat);
+
+    // Enter发送，Shift+Enter换行
+    questionInput.addEventListener("keydown", function(event) {
+
+        if (event.key === "Enter" && !event.shiftKey) {
+
+            event.preventDefault();
+            sendMessage();
+
+        }
+
+    });
+
+    // 输入框自动调整高度
+    questionInput.addEventListener("input", function() {
+
+        this.style.height = "42px";
+
+        this.style.height = Math.min(
+            this.scrollHeight,
+            130
+        ) + "px";
+
+    });
+
+</script>
+
+</body>
+</html>

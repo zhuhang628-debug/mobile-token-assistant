@@ -1,0 +1,15 @@
+# Python 3.10 recommended
+langchain
+langchain-core
+langchain-text-splitters
+langchain-chroma
+chromadb
+sentence-transformers
+pypdf
+python-dotenv
+requests
+fastapi
+uvicorn[standard]
+pydantic
+httpx
+langgraph
