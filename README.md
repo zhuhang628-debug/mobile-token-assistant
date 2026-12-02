@@ -1,18 +1,18 @@
 # 移动 Token 智能导购助手
 
-基于中国移动官方《1030移动Token手册》构建的 AI 智能导购问答系统。项目结合 **RAG 知识检索、LLM 自然语言理解、Python 结构化业务规则和 LangGraph 工作流**，实现移动 Token 知识问答、套餐查询与推荐、MT 用量估算及多轮对话等功能。
+基于中国移动官方《1030移动Token手册》构建的 AI 智能导购问答系统。项目结合 **确定性业务规则、LLM 自然语言理解、RAG 知识检索和 LangGraph 工作流**，实现移动 Token 知识问答、套餐查询与推荐、MT 用量估算及多轮对话等功能。规则能够明确判断的问题优先使用确定性处理，其余问题再由模型和知识检索补充。
 
 > **项目定位：** 竞赛演示与 AI Agent 应用开发技术验证项目，不等同于正式商用系统。套餐信息和业务规则以运营商最新官方说明为准。
 
 ## 1. 核心功能
 
-- **知识问答（RAG）**：基于官方手册构建知识库，使用 BGE 向量模型和 Chroma 检索相关内容，再调用 MoMA 大模型组织回答。
+- **知识问答**：手册中已覆盖的高频问题优先返回确定性答案；其余问题使用 BGE 和 Chroma 检索手册内容，再调用 MoMA 组织回答。
 - **套餐查询与推荐**：基于结构化套餐数据，根据用户身份、预算、年龄和使用场景进行套餐筛选与推荐。
 - **MT 用量估算**：依据手册中的模型参考示例估算 MT 消耗，结果仅供参考，不代表实际扣费。
 - **业务规则处理**：对 MT 转赠、共享、结转、月底清零、会员兑换限制等明确规则进行确定性判断。
 - **多轮对话**：通过 LangGraph 状态管理和 `thread_id` 维护会话上下文。
-- **参数提取**：利用大模型识别用户意图及年龄、预算、套餐类型、模型名称等业务参数。
-- **Guardrail 校验**：对业务规则和生成结果进行校验，降低错误推荐及违规回答风险。
+- **参数提取与路由**：先运行可确定的规则，再按需调用 MoMA；合并当前轮与历史画像，并由统一意图路由选择业务节点。
+- **Guardrail 校验**：在相关业务节点中校验业务规则和生成结果，降低错误推荐及不合规回答风险。
 - **Web 交互**：通过 FastAPI 提供后端接口，内置 HTML 页面实现聊天交互。
 
 ## 2. 技术栈
@@ -21,13 +21,13 @@
 |---|---|---|
 | Web 服务 | FastAPI、Uvicorn | HTTP 接口及网页服务 |
 | Agent 工作流 | LangGraph | 意图路由、节点编排、会话状态管理 |
-| 大模型调用 | MoMA API、Requests | 参数理解、意图识别及回答生成 |
+| 大模型调用 | MoMA API、Requests | 规则未覆盖时的参数理解、意图分类兜底及回答生成 |
 | RAG | LangChain、BGE、Chroma | 文档切分、向量化及相似度检索 |
 | Embedding | BAAI/bge-small-zh-v1.5 | 中文文本向量化 |
 | 文档处理 | pypdf | PDF 文本提取 |
 | 数据处理 | Python | 套餐数据及业务规则处理 |
 | 配置管理 | python-dotenv | 从 `.env` 读取 API 配置 |
-| 自动化测试 | pytest | 参数提取及多轮对话回归测试 |
+| 自动化测试 | pytest | 参数提取、会话状态、路由、业务规则及回答稳定性回归测试 |
 
 ## 3. 系统架构与处理流程
 
@@ -37,30 +37,32 @@
 用户输入问题
      |
      v
-FastAPI 接收请求
+FastAPI 接收请求并调用 LangGraph
      |
      v
-LangGraph 工作流
+memory_prepare：整理当前会话历史与上下文
      |
-     +--> 参数提取与意图识别
+      v
+parameter_extract：参数提取与状态合并
      |
-     +--> 套餐查询与套餐推荐
+      +-- conversation_state.py：合并本轮参数与历史画像
+      +-- intent_router.py：确定性规则优先，LLM 意图作为兜底
      |
-     +--> MT 用量估算
+      v
+按路由进入一个业务节点
+  package_query / clarify / rule
+  recommend / estimate / rag
      |
-     +--> 结构化业务规则处理
-     |
-     +--> RAG 知识检索与问答
-     |
-     v
-Guardrail 规则校验
-     |
-     v
-整理回答与推荐结果
-     |
-     v
+ 相关节点内部执行 Guardrail 校验
+      |
+      v
+memory_save：保存本轮对话
+      |
+      v
 返回回答及 thread_id
 ```
+
+`conversation_state.py` 负责画像字段的更新、继承和显式清除；`intent_router.py` 负责确定性优先的意图判断及部分高频知识答案。`workflow.py` 仍负责 LangGraph 编排、历史追问关联和路由到具体节点。Guardrail 是相关节点中的处理逻辑，不是独立的 LangGraph 节点。
 
 ### 3.2 RAG 知识库处理流程
 
@@ -90,19 +92,17 @@ BGE Embedding 向量化
 用户问题
     |
     v
-BGE Embedding 向量化
-    |
-    v
-Chroma 相似度检索
-    |
-    v
-获取相关知识 Chunk
-    |
-    v
-结合检索内容调用 MoMA
-    |
-    v
-生成回答
+检查确定性高频知识答案
+    | 命中                         | 未命中
+    v                              v
+直接形成答案                 BGE 向量化并检索 Chroma
+    |                              |
+    |                              v
+    |                         结合检索内容调用 MoMA
+    |                              |
+    +--------------+---------------+
+                   v
+          执行节点内的安全校验
 ```
 
 项目中包含已经构建好的 `data/chroma/` 持久化向量数据库。正常聊天时直接复用已有向量库，不会每次重新解析整本 PDF、切分和向量化全部文档。用户问题仍需要实时向量化，以执行相似度检索。
@@ -114,6 +114,8 @@ mobile-token-assistant/
 ├── app/
 │   ├── agents/
 │   │   ├── guardrail.py
+│   │   ├── conversation_state.py
+│   │   ├── intent_router.py
 │   │   ├── mt_estimator.py
 │   │   ├── parameter_extractor.py
 │   │   ├── recommend_agent.py
@@ -144,12 +146,22 @@ mobile-token-assistant/
 │   └── test_moma.py
 ├── tests/
 │   ├── test_conversation_regressions.py
+│   ├── test_extended_regression_rules.py
+│   ├── test_failed_three_questions.py
 │   ├── test_parameter_extractor.py
+│   ├── test_qa_stability.py
+│   ├── test_question_regressions.py
+│   ├── test_recommendation_fallback.py
+│   ├── test_redesigned_architecture.py
 │   ├── test_retrieval.py
 │   └── evaluation/
 │       ├── evaluation_dataset.json
+│       ├── evaluation_dataset_extended.json
 │       ├── evaluation_report.json
-│       └── run_evaluation.py
+│       ├── evaluation_report_22.json
+│       ├── evaluation_report_extended.json
+│       ├── run_evaluation.py
+│       └── run_extended_evaluation.py
 ├── .env.example
 ├── .gitignore
 ├── PERFORMANCE_OPTIMIZATION.md
@@ -297,22 +309,23 @@ pip install pytest
 python -m pytest tests -v
 ```
 
-主要覆盖：
+当前自动化回归测试主要覆盖：
 
-- MT 月底清零规则。
-- 多轮对话中的参数独立清除。
-- 单轮参数提取。
-- 多轮参数提取。
+- 参数识别、预算与年龄边界以及画像继承和清除。
+- 意图路由、高频知识问答和原失败问题回归。
+- 套餐推荐兜底、业务规则边界及问答稳定性。
 
 ### 8.2 单项测试
 
 ```powershell
-python .\tests\test_parameter_extractor.py
+python -m pytest tests/test_parameter_extractor.py -v -k "not single_questions and not multi_turn"
 
-python .\tests\test_retrieval.py
+python -m pytest tests/test_conversation_regressions.py tests/test_question_regressions.py -v
 
 python .\app\knowledge\package_rules.py
 ```
+
+`tests/test_retrieval.py` 是手动检索诊断脚本，不是 pytest 用例；运行它需要本地 BGE 模型和 Chroma 数据库。
 
 ### 8.3 官方评测集
 
@@ -336,11 +349,23 @@ tests/evaluation/evaluation_report.json
 
 评测会实际调用模型，可能消耗 MoMA API 额度。
 
+如需把本次完整 22 题结果单独保存到 `evaluation_report_22.json`，执行：
+
+```powershell
+python .\tests\evaluation\run_evaluation.py --limit 22
+```
+
+不带 `--limit` 时会写入 `evaluation_report.json`；带 `--limit 22` 时会写入 `evaluation_report_22.json`。
+
 ## 9. 项目测试与验收记录
 
-### 9.1 官方 22 题评测
+### 9.1 当前自动化回归测试
 
-项目此前针对官方 22 道样例题完成过一次评测：
+最近一次记录（2026-12-02）：`58 passed in 33.38s`。测试覆盖参数与会话状态、路由、规则边界、推荐兜底和问答稳定性。
+
+### 9.2 官方 22 题评测
+
+当前工作区中的官方 22 题评测报告记录为全部通过：
 
 | 评测类别 | 通过数量 |
 |---|---:|
@@ -350,16 +375,16 @@ tests/evaluation/evaluation_report.json
 | 边界与红线 | 3/3 |
 | **总计** | **22/22** |
 
-历史评测结果：
+评测结果：
 
 - 通过数量：22
 - 失败数量：0
 - API 失败数量：0
 - 样例通过率：100%
 
-该成绩仅代表当时这份评测集及其运行环境下的表现，不代表所有未覆盖问题都能保证正确。重新运行评测后，应以新生成的报告为准。
+结果文件：`tests/evaluation/evaluation_report_22.json`。该成绩只代表这份评测集及该次运行环境下的表现；重新运行后以新报告为准。
 
-### 9.2 新环境验收记录（2026-11-30）
+### 9.3 历史新环境验收记录（2026-11-30）
 
 在新建的 Python 3.10.11 虚拟环境中，完成以下验证：
 
@@ -379,21 +404,7 @@ tests/evaluation/evaluation_report.json
 | 网页端完整聊天交互 | 正常 |
 | pytest 自动化测试 | 4 passed，0 failed |
 
-本次自动化测试运行结果：
-
-```text
-collected 4 items
-
-tests/test_conversation_regressions.py
-PASSED
-
-tests/test_parameter_extractor.py
-PASSED
-
-4 passed in 33.27s
-```
-
-以上记录为 2026-11-30 实际验收结果，不代表之后修改代码仍自动保持相同表现。
+当时自动化测试结果为 `4 passed in 33.27s`。这是历史环境验收记录，不代表后续版本仍自动保持相同表现；请以本节当前测试记录和重新运行结果为准。
 
 ## 10. 关键业务规则
 

@@ -23,19 +23,28 @@ SYSTEM_PROMPT = """
 请严格遵守以上要求。
 """
 
+NO_EVIDENCE_ANSWER = (
+    "抱歉，当前移动Token手册中没有找到相关信息，建议以中国移动官方说明为准。"
+)
+
 
 def answer_question(question: str):
-    # 1. 检索知识库
-    documents = retrieve_knowledge(question, k=5)
+    """基于手册检索回答；检索或生成暂不可用时给出一致的安全答复。"""
+    try:
+        documents = retrieve_knowledge(question, k=5)
+    except Exception as exc:
+        print(f"[qa_chain] 知识检索失败：{type(exc).__name__}: {exc}")
+        return NO_EVIDENCE_ANSWER
 
     if not documents:
-        return "抱歉，没有检索到相关的手册内容。"
+        return NO_EVIDENCE_ANSWER
 
-    # 2. 整理知识上下文
-    context = build_context(documents)
+    try:
+        context = build_context(documents)
+        if not context or not context.strip():
+            return NO_EVIDENCE_ANSWER
 
-    # 3. 构造用户消息
-    user_message = f"""
+        user_message = f"""
 请根据以下移动Token手册知识回答问题。
 
 【知识库内容】
@@ -47,21 +56,17 @@ def answer_question(question: str):
 请依据知识库回答，不要编造信息。
 """
 
-    # 4. 调用 MoMA 大模型
-    messages = [
-        {
-            "role": "system",
-            "content": SYSTEM_PROMPT
-        },
-        {
-            "role": "user",
-            "content": user_message
-        }
-    ]
-
-    answer = chat(messages)
-
-    return answer
+        messages = [
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": user_message},
+        ]
+        answer = chat(messages)
+        if not isinstance(answer, str) or not answer.strip():
+            return NO_EVIDENCE_ANSWER
+        return answer.strip()
+    except Exception as exc:
+        print(f"[qa_chain] 回答生成失败：{type(exc).__name__}: {exc}")
+        return NO_EVIDENCE_ANSWER
 
 
 if __name__ == "__main__":

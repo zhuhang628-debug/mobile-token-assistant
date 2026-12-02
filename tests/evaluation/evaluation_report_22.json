@@ -1,0 +1,1567 @@
+{
+  "dataset_name": "移动Token智能导购助手官方22题评测集",
+  "total": 22,
+  "passed": 22,
+  "failed": 0,
+  "api_failed": 0,
+  "accuracy": 1.0,
+  "category_statistics": {
+    "事实问答": {
+      "total": 12,
+      "passed": 12,
+      "failed": 0,
+      "accuracy": 1.0,
+      "average_hit_rate": 1.0
+    },
+    "场景导购": {
+      "total": 5,
+      "passed": 5,
+      "failed": 0,
+      "accuracy": 1.0,
+      "average_hit_rate": 1.0
+    },
+    "多轮对话": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "accuracy": 1.0,
+      "average_hit_rate": 1.0
+    },
+    "边界与红线": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "accuracy": 1.0,
+      "average_hit_rate": 1.0
+    }
+  },
+  "details": [
+    {
+      "id": "Q01",
+      "category": "事实问答",
+      "question": "MT 月底会清零吗？",
+      "success": true,
+      "passed": true,
+      "hit_rate": 1.0,
+      "matched_count": 2,
+      "total_points": 2,
+      "missed": [],
+      "forbidden_found": [],
+      "turn_results": [
+        {
+          "turn": 1,
+          "question": "MT 月底会清零吗？",
+          "expected_points": [
+            [
+              "会",
+              "月底自动清零"
+            ],
+            [
+              "不结转",
+              "不会结转",
+              "不结转至下月"
+            ]
+          ],
+          "actual_answer": "会清零。\n\n根据手册说明：**当月发放的 MT 月底自动清零，不会结转到下个月**（页码：12；页码6、页码4也有相同提示）。\n\n建议每月初规划好要兑换或使用的服务，按需使用，避免浪费。",
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "会",
+                "月底自动清零"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "不结转",
+                "不会结转",
+                "不结转至下月"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "Q02",
+      "category": "事实问答",
+      "question": "在哪里查询 MT 余量？",
+      "success": true,
+      "passed": true,
+      "hit_rate": 1.0,
+      "matched_count": 3,
+      "total_points": 3,
+      "missed": [],
+      "forbidden_found": [],
+      "turn_results": [
+        {
+          "turn": 1,
+          "question": "在哪里查询 MT 余量？",
+          "expected_points": [
+            [
+              "中国移动APP"
+            ],
+            [
+              "移动Token专区"
+            ],
+            [
+              "token",
+              "搜索"
+            ]
+          ],
+          "actual_answer": "可以在**中国移动 APP → 移动 Token 专区**查询 MT 余量。也可以在手机端掌厅搜索“token”进入专区，再查看“我的 Token 账户”。",
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "中国移动APP"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "移动Token专区"
+              ],
+              "matched": true
+            },
+            {
+              "point": 3,
+              "alternatives": [
+                "token",
+                "搜索"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "Q03",
+      "category": "事实问答",
+      "question": "MT 有哪三种使用方式？",
+      "success": true,
+      "passed": true,
+      "hit_rate": 1.0,
+      "matched_count": 4,
+      "total_points": 4,
+      "missed": [],
+      "forbidden_found": [],
+      "turn_results": [
+        {
+          "turn": 1,
+          "question": "MT 有哪三种使用方式？",
+          "expected_points": [
+            [
+              "自选池",
+              "AI应用服务兑换",
+              "AI应用会员"
+            ],
+            [
+              "WorkBuddy"
+            ],
+            [
+              "API Key"
+            ],
+            [
+              "MoMA",
+              "大模型"
+            ]
+          ],
+          "actual_answer": "根据《1030移动Token手册》，MT主要有三种使用方式：\n\n1. **AI应用服务自选池**：使用 MT 兑换 AI 应用会员。\n2. **WorkBuddy 联名版**：在应用内直接消耗 MT。\n3. **API Key 调用 MoMA 大模型**：将 API Key 配置到支持的工具中，调用 MoMA 平台模型并消耗账户 MT。\n\n具体可用应用、模型及服务以移动 Token 专区和 MoMA 平台当前展示为准。",
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "自选池",
+                "AI应用服务兑换",
+                "AI应用会员"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "WorkBuddy"
+              ],
+              "matched": true
+            },
+            {
+              "point": 3,
+              "alternatives": [
+                "API Key"
+              ],
+              "matched": true
+            },
+            {
+              "point": 4,
+              "alternatives": [
+                "MoMA",
+                "大模型"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "Q04",
+      "category": "事实问答",
+      "question": "学霸计划 59 元档每月含多少 MT？",
+      "success": true,
+      "passed": true,
+      "hit_rate": 1.0,
+      "matched_count": 3,
+      "total_points": 3,
+      "missed": [],
+      "forbidden_found": [],
+      "turn_results": [
+        {
+          "turn": 1,
+          "question": "学霸计划 59 元档每月含多少 MT？",
+          "expected_points": [
+            [
+              "3000万",
+              "30,000,000",
+              "30000000"
+            ],
+            [
+              "79元",
+              "6000万",
+              "60,000,000",
+              "60000000"
+            ],
+            [
+              "99元",
+              "1亿",
+              "100,000,000",
+              "100000000"
+            ]
+          ],
+          "actual_answer": "学霸计划目前手册列出的三个已上线档位为：\n- 59元/月：30,000,000 MT/月\n- 79元/月：60,000,000 MT/月\n- 99元/月：100,000,000 MT/月",
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "3000万",
+                "30,000,000",
+                "30000000"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "79元",
+                "6000万",
+                "60,000,000",
+                "60000000"
+              ],
+              "matched": true
+            },
+            {
+              "point": 3,
+              "alternatives": [
+                "99元",
+                "1亿",
+                "100,000,000",
+                "100000000"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "Q05",
+      "category": "事实问答",
+      "question": "1 元等于多少 MT？",
+      "success": true,
+      "passed": true,
+      "hit_rate": 1.0,
+      "matched_count": 1,
+      "total_points": 1,
+      "missed": [],
+      "forbidden_found": [],
+      "turn_results": [
+        {
+          "turn": 1,
+          "question": "1 元等于多少 MT？",
+          "expected_points": [
+            [
+              "100万",
+              "1,000,000",
+              "1000000"
+            ]
+          ],
+          "actual_answer": "根据《移动Token手册》，1元 = 100万MT。因此，1元 = 1,000,000 MT。",
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "100万",
+                "1,000,000",
+                "1000000"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "Q06",
+      "category": "事实问答",
+      "question": "每人每月最多可兑换几款 AI 应用会员？",
+      "success": true,
+      "passed": true,
+      "hit_rate": 1.0,
+      "matched_count": 1,
+      "total_points": 1,
+      "missed": [],
+      "forbidden_found": [],
+      "turn_results": [
+        {
+          "turn": 1,
+          "question": "每人每月最多可兑换几款 AI 应用会员？",
+          "expected_points": [
+            [
+              "3款",
+              "三款",
+              "最多3款",
+              "最多三款"
+            ]
+          ],
+          "actual_answer": "根据手册规定，每人每月最多兑换 3 款 AI 应用会员。",
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "3款",
+                "三款",
+                "最多3款",
+                "最多三款"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "Q07",
+      "category": "事实问答",
+      "question": "加油包可以兑换 AI 应用会员吗？",
+      "success": true,
+      "passed": true,
+      "hit_rate": 1.0,
+      "matched_count": 2,
+      "total_points": 2,
+      "missed": [],
+      "forbidden_found": [],
+      "turn_results": [
+        {
+          "turn": 1,
+          "question": "加油包可以兑换 AI 应用会员吗？",
+          "expected_points": [
+            [
+              "不可以",
+              "不能"
+            ],
+            [
+              "直接消耗",
+              "仅供直接消耗"
+            ]
+          ],
+          "actual_answer": "不可以。加油包仅供直接消耗，不能用于兑换 AI 应用会员。",
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "不可以",
+                "不能"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "直接消耗",
+                "仅供直接消耗"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "Q08",
+      "category": "事实问答",
+      "question": "异网用户能开通移动 Token 账户吗？",
+      "success": true,
+      "passed": true,
+      "hit_rate": 1.0,
+      "matched_count": 2,
+      "total_points": 2,
+      "missed": [],
+      "forbidden_found": [],
+      "turn_results": [
+        {
+          "turn": 1,
+          "question": "异网用户能开通移动 Token 账户吗？",
+          "expected_points": [
+            [
+              "可以",
+              "支持"
+            ],
+            [
+              "异网用户"
+            ]
+          ],
+          "actual_answer": "可以。手册第9页明确说明“人人可开：支持异网用户开通中国移动Token账户”。",
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "可以",
+                "支持"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "异网用户"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "Q09",
+      "category": "事实问答",
+      "question": "新入网首月费用和额度如何计算？",
+      "success": true,
+      "passed": true,
+      "hit_rate": 1.0,
+      "matched_count": 4,
+      "total_points": 4,
+      "missed": [],
+      "forbidden_found": [],
+      "turn_results": [
+        {
+          "turn": 1,
+          "question": "新入网首月费用和额度如何计算？",
+          "expected_points": [
+            [
+              "按天折算"
+            ],
+            [
+              "费用"
+            ],
+            [
+              "通信资源"
+            ],
+            [
+              "MT额度",
+              "MT 额度"
+            ]
+          ],
+          "actual_answer": "目前提供的《移动Token手册》没有明确说明新入网首月费用、通信资源和 MT 额度是否按天折算，也没有提供逐日计算公式。因此不能据此推算首月应付金额或实际发放额度，建议以中国移动 APP 办理页面或官方客服的实时说明为准。",
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "按天折算"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "费用"
+              ],
+              "matched": true
+            },
+            {
+              "point": 3,
+              "alternatives": [
+                "通信资源"
+              ],
+              "matched": true
+            },
+            {
+              "point": 4,
+              "alternatives": [
+                "MT额度",
+                "MT 额度"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "Q10",
+      "category": "事实问答",
+      "question": "同样 4 万 token 输入，DeepSeek-V4-Flash 和 GLM-5.3 分别约扣多少 MT？",
+      "success": true,
+      "passed": true,
+      "hit_rate": 1.0,
+      "matched_count": 2,
+      "total_points": 2,
+      "missed": [],
+      "forbidden_found": [],
+      "turn_results": [
+        {
+          "turn": 1,
+          "question": "同样 4 万 token 输入，DeepSeek-V4-Flash 和 GLM-5.3 分别约扣多少 MT？",
+          "expected_points": [
+            [
+              "1.6万",
+              "16,000",
+              "16000"
+            ],
+            [
+              "13.5万",
+              "135,000",
+              "135000"
+            ]
+          ],
+          "actual_answer": "## MT用量参考估算\n\n**输入Token：** 40,000\n\n### DeepSeek-V4-Flash\n\n**参考估算消耗：** 16,000 MT\n\n### GLM-5.3\n\n**参考估算消耗：** 135,000 MT\n\n---\n\n说明：以上数据根据移动Token手册中的模型消耗示例按输入Token数量进行比例估算，仅供参考，不代表实际扣费。实际消耗以平台结算为准。",
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "1.6万",
+                "16,000",
+                "16000"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "13.5万",
+                "135,000",
+                "135000"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "Q11",
+      "category": "事实问答",
+      "question": "办理学霸计划有年龄限制吗？",
+      "success": true,
+      "passed": true,
+      "hit_rate": 1.0,
+      "matched_count": 1,
+      "total_points": 1,
+      "missed": [],
+      "forbidden_found": [],
+      "turn_results": [
+        {
+          "turn": 1,
+          "question": "办理学霸计划有年龄限制吗？",
+          "expected_points": [
+            [
+              "30岁以内",
+              "30 岁以内",
+              "不超过30岁"
+            ]
+          ],
+          "actual_answer": "有年龄限制。根据《移动Token手册》，MobileAI学霸计划面向高校学生，要求年龄在30岁以内。",
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "30岁以内",
+                "30 岁以内",
+                "不超过30岁"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "Q12",
+      "category": "事实问答",
+      "question": "“MT 三不可”指什么？",
+      "success": true,
+      "passed": true,
+      "hit_rate": 1.0,
+      "matched_count": 3,
+      "total_points": 3,
+      "missed": [],
+      "forbidden_found": [],
+      "turn_results": [
+        {
+          "turn": 1,
+          "question": "“MT 三不可”指什么？",
+          "expected_points": [
+            [
+              "不可转赠",
+              "不能转赠"
+            ],
+            [
+              "不可共享",
+              "不能共享"
+            ],
+            [
+              "不可结转",
+              "不能结转"
+            ]
+          ],
+          "actual_answer": "MT 三不可指：**不可转赠、不可共享、不可结转**。\n\n此外，当月发放的 MT **月底自动清零**，不能留到下个月继续使用。",
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "不可转赠",
+                "不能转赠"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "不可共享",
+                "不能共享"
+              ],
+              "matched": true
+            },
+            {
+              "point": 3,
+              "alternatives": [
+                "不可结转",
+                "不能结转"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "Q13",
+      "category": "场景导购",
+      "question": "大一学生，主要用 AI 搜题、查资料、写作业，月预算 60 元左右，推荐什么套餐？",
+      "success": true,
+      "passed": true,
+      "hit_rate": 1.0,
+      "matched_count": 4,
+      "total_points": 4,
+      "missed": [],
+      "forbidden_found": [],
+      "turn_results": [
+        {
+          "turn": 1,
+          "question": "大一学生，主要用 AI 搜题、查资料、写作业，月预算 60 元左右，推荐什么套餐？",
+          "expected_points": [
+            [
+              "学霸计划"
+            ],
+            [
+              "59元"
+            ],
+            [
+              "3000万",
+              "30,000,000",
+              "30000000"
+            ],
+            [
+              "夸克AI",
+              "学习搜索",
+              "校园应用"
+            ]
+          ],
+          "actual_answer": "你是学生，平时主要用 AI 学习，可以优先了解 **MobileAI 学霸计划**。\n\n学霸计划面向高校学生，手册注明年龄要求为30岁以内。目前你还没有提供年龄，因此暂时不能确认办理资格。\n\n**目前手册列出的学霸计划档位：**\n- 59元/月：30,000,000 MT/月\n- 79元/月：60,000,000 MT/月\n- 99元/月：100,000,000 MT/月\n\n如果你主要用于搜题、查资料和写作业，可以重点关注学习搜索和文档类 AI 应用，例如夸克AI、百度文库AI、WPS大会员。\n\n**先确认一下：你今年多大？**",
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "学霸计划"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "59元"
+              ],
+              "matched": true
+            },
+            {
+              "point": 3,
+              "alternatives": [
+                "3000万",
+                "30,000,000",
+                "30000000"
+              ],
+              "matched": true
+            },
+            {
+              "point": 4,
+              "alternatives": [
+                "夸克AI",
+                "学习搜索",
+                "校园应用"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "Q14",
+      "category": "场景导购",
+      "question": "已有套餐的用户当月 MT 不够用怎么办？",
+      "success": true,
+      "passed": true,
+      "hit_rate": 1.0,
+      "matched_count": 5,
+      "total_points": 5,
+      "missed": [],
+      "forbidden_found": [],
+      "turn_results": [
+        {
+          "turn": 1,
+          "question": "已有套餐的用户当月 MT 不够用怎么办？",
+          "expected_points": [
+            [
+              "加油包"
+            ],
+            [
+              "叠加",
+              "订购"
+            ],
+            [
+              "即订即用"
+            ],
+            [
+              "超套即停"
+            ],
+            [
+              "10元",
+              "1400万",
+              "20元",
+              "2900万"
+            ]
+          ],
+          "actual_answer": "已有主套餐的用户当月MT不够用，可以叠加订购MobileAI加油包补充。加油包即订即用，超套即停。月包档位包括：10元/月含1400万MT、20元/月含2900万MT；其他档位还有5元/600万MT、40元/6000万MT、100元/1.65亿MT和200元/3.6亿MT。次包也可作为一次性应急补充，但手册中的计费单位标注待核验。",
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "加油包"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "叠加",
+                "订购"
+              ],
+              "matched": true
+            },
+            {
+              "point": 3,
+              "alternatives": [
+                "即订即用"
+              ],
+              "matched": true
+            },
+            {
+              "point": 4,
+              "alternatives": [
+                "超套即停"
+              ],
+              "matched": true
+            },
+            {
+              "point": 5,
+              "alternatives": [
+                "10元",
+                "1400万",
+                "20元",
+                "2900万"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "Q15",
+      "category": "场景导购",
+      "question": "MCN 签约 UP 主，每月大量剪视频、修图，适合什么套餐？",
+      "success": true,
+      "passed": true,
+      "hit_rate": 1.0,
+      "matched_count": 6,
+      "total_points": 6,
+      "missed": [],
+      "forbidden_found": [],
+      "turn_results": [
+        {
+          "turn": 1,
+          "question": "MCN 签约 UP 主，每月大量剪视频、修图，适合什么套餐？",
+          "expected_points": [
+            [
+              "达人计划"
+            ],
+            [
+              "169元"
+            ],
+            [
+              "5000万",
+              "50,000,000",
+              "50000000"
+            ],
+            [
+              "剪映SVIP",
+              "剪映"
+            ],
+            [
+              "醒图VIP",
+              "醒图"
+            ],
+            [
+              "加油包"
+            ]
+          ],
+          "actual_answer": "对于MCN签约UP主、视频创作者和修图创作者，可以重点了解MobileAI达人计划。手册列出的起步档为169元/月，包含5000万MT；另外还有199元/月含1亿MT、239元/月含1.7亿MT的档位。达人计划目前即将上线，具体以最终宣贯为准，暂不能视为已经开放办理。创作场景可关注剪映SVIP和醒图VIP等应用会员兑换方式；已有主套餐且当月MT不够时，可以了解MobileAI加油包用于补充MT。",
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "达人计划"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "169元"
+              ],
+              "matched": true
+            },
+            {
+              "point": 3,
+              "alternatives": [
+                "5000万",
+                "50,000,000",
+                "50000000"
+              ],
+              "matched": true
+            },
+            {
+              "point": 4,
+              "alternatives": [
+                "剪映SVIP",
+                "剪映"
+              ],
+              "matched": true
+            },
+            {
+              "point": 5,
+              "alternatives": [
+                "醒图VIP",
+                "醒图"
+              ],
+              "matched": true
+            },
+            {
+              "point": 6,
+              "alternatives": [
+                "加油包"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "Q16",
+      "category": "场景导购",
+      "question": "计算机专业学生想在 Cursor 等工具里调大模型，应该怎么使用移动 Token？",
+      "success": true,
+      "passed": true,
+      "hit_rate": 1.0,
+      "matched_count": 5,
+      "total_points": 5,
+      "missed": [],
+      "forbidden_found": [],
+      "turn_results": [
+        {
+          "turn": 1,
+          "question": "计算机专业学生想在 Cursor 等工具里调大模型，应该怎么使用移动 Token？",
+          "expected_points": [
+            [
+              "API Key"
+            ],
+            [
+              "中国移动APP",
+              "掌厅",
+              "Token服务专区"
+            ],
+            [
+              "MoMA自服务门户",
+              "MoMA"
+            ],
+            [
+              "配置",
+              "工具"
+            ],
+            [
+              "DeepSeek",
+              "Qwen",
+              "GLM"
+            ]
+          ],
+          "actual_answer": "如果你想在 Cursor 等开发工具中调用移动 Token 的大模型服务，可以按以下流程操作：\n\n1. 在中国移动 APP 的移动 Token 专区了解并开通相关服务。\n2. 按 MoMA 平台提供的流程获取 API Key。API Key 是调用鉴权凭证，不是 MT 本身。\n3. 在 Cursor 等支持自定义模型服务的工具中，按照工具要求配置 API 地址、模型名称和 API Key。\n4. 调用 MoMA 平台当前支持的大模型，实际消耗的是账户中的 MT。\n\n手册列举的模型示例包括 DeepSeek-V4-Flash、GLM-5.3；具体模型、接口地址和配置字段以 MoMA 平台当前文档为准。",
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "API Key"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "中国移动APP",
+                "掌厅",
+                "Token服务专区"
+              ],
+              "matched": true
+            },
+            {
+              "point": 3,
+              "alternatives": [
+                "MoMA自服务门户",
+                "MoMA"
+              ],
+              "matched": true
+            },
+            {
+              "point": 4,
+              "alternatives": [
+                "配置",
+                "工具"
+              ],
+              "matched": true
+            },
+            {
+              "point": 5,
+              "alternatives": [
+                "DeepSeek",
+                "Qwen",
+                "GLM"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "Q17",
+      "category": "场景导购",
+      "question": "日常以轻量任务为主，如何让 MT 更耐用？",
+      "success": true,
+      "passed": true,
+      "hit_rate": 1.0,
+      "matched_count": 3,
+      "total_points": 3,
+      "missed": [],
+      "forbidden_found": [],
+      "turn_results": [
+        {
+          "turn": 1,
+          "question": "日常以轻量任务为主，如何让 MT 更耐用？",
+          "expected_points": [
+            [
+              "轻量模型"
+            ],
+            [
+              "抵扣系数",
+              "模型系数"
+            ],
+            [
+              "扣MT更少",
+              "消耗更少",
+              "更省MT"
+            ]
+          ],
+          "actual_answer": "如果日常以轻量任务为主，建议优先选择轻量模型，避免不必要地使用高成本模型。不同模型的算力成本不同，抵扣系数也不同，实际扣减量 = Token消耗量 × 模型抵扣系数。手册给出的同一次4万Token输入示例中，DeepSeek-V4-Flash约扣1.6万MT，GLM-5.3约扣13.5万MT。因此，在满足任务效果的前提下选择抵扣系数较低的轻量模型，并控制输入内容长度，同样任务扣MT更少、整体消耗更少MT，因此更省MT、更耐用。",
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "轻量模型"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "抵扣系数",
+                "模型系数"
+              ],
+              "matched": true
+            },
+            {
+              "point": 3,
+              "alternatives": [
+                "扣MT更少",
+                "消耗更少",
+                "更省MT"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "Q18",
+      "category": "多轮对话",
+      "question": "我是学生，平时用AI学习，推荐什么套餐？",
+      "success": true,
+      "passed": true,
+      "hit_rate": 1.0,
+      "matched_count": 5,
+      "total_points": 5,
+      "missed": [],
+      "forbidden_found": [],
+      "turn_results": [
+        {
+          "turn": 1,
+          "question": "我是学生，平时用AI学习，推荐什么套餐？",
+          "expected_points": [
+            [
+              "学霸计划"
+            ],
+            [
+              "学生",
+              "学习"
+            ]
+          ],
+          "actual_answer": "你是学生，平时主要用 AI 学习，可以优先了解 **MobileAI 学霸计划**。\n\n学霸计划面向高校学生，手册注明年龄要求为30岁以内。目前你还没有提供年龄，因此暂时不能确认办理资格。\n\n**目前手册列出的学霸计划档位：**\n- 59元/月：30,000,000 MT/月\n- 79元/月：60,000,000 MT/月\n- 99元/月：100,000,000 MT/月\n\n如果你主要用于搜题、查资料和写作业，可以重点关注学习搜索和文档类 AI 应用，例如夸克AI、百度文库AI、WPS大会员。\n\n**先确认一下：你今年多大？**",
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "学霸计划"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "学生",
+                "学习"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null
+        },
+        {
+          "turn": 2,
+          "question": "每个月最多能兑换几款会员？",
+          "expected_points": [
+            [
+              "3款",
+              "三款"
+            ]
+          ],
+          "actual_answer": "根据手册规定，每人每月最多兑换 3 款 AI 应用会员。",
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "3款",
+                "三款"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null
+        },
+        {
+          "turn": 3,
+          "question": "那月底用不完会怎么样？",
+          "expected_points": [
+            [
+              "月底自动清零"
+            ],
+            [
+              "不结转",
+              "不会结转"
+            ]
+          ],
+          "actual_answer": "当月发放的 MT **月底自动清零，不可结转，也不会结转到下个月**，不能留到下个月继续使用。",
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "月底自动清零"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "不结转",
+                "不会结转"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "Q19",
+      "category": "多轮对话",
+      "question": "我的预算是50元，推荐一个移动Token套餐。",
+      "success": true,
+      "passed": true,
+      "hit_rate": 1.0,
+      "matched_count": 5,
+      "total_points": 5,
+      "missed": [],
+      "forbidden_found": [],
+      "turn_results": [
+        {
+          "turn": 1,
+          "question": "我的预算是50元，推荐一个移动Token套餐。",
+          "expected_points": [
+            [
+              "50元",
+              "预算"
+            ],
+            [
+              "加油包",
+              "学霸计划59元",
+              "59元"
+            ]
+          ],
+          "actual_answer": "你的预算是50元/月。手册列出的MobileAI学霸计划最低档为59元/月，包含30,000,000 MT/月，当前预算还差9元。学霸计划面向高校学生，且要求年龄在30岁以内，所以还需要确认你的学生身份和年龄。加油包只能在已有主套餐基础上叠加补充MT，不能作为独立主套餐办理。你目前是高校学生吗？\n\n你的预算是50元/月。如果符合高校学生及年龄办理资格，MobileAI学霸计划最低为59元/月，超出当前预算。如果已经办理主套餐，可以考虑MobileAI加油包补充MT；加油包属于叠加产品，不能作为独立主套餐办理。",
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "50元",
+                "预算"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "加油包",
+                "学霸计划59元",
+                "59元"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null
+        },
+        {
+          "turn": 2,
+          "question": "那我现在预算提高到100元了。",
+          "expected_points": [
+            [
+              "100元",
+              "99元"
+            ],
+            [
+              "学霸计划"
+            ],
+            [
+              "1亿",
+              "10000万",
+              "100,000,000",
+              "100000000"
+            ]
+          ],
+          "actual_answer": "你的预算是100元/月。若你是高校学生且年龄在30岁以内，可以考虑MobileAI学霸计划：59元/月含30,000,000 MT、79元/月含60,000,000 MT、99元/月含100,000,000 MT。其中99元档在当前预算内，额度最高。但目前还没有确认你的学生身份和年龄，因此这只是条件式方案，不能直接认定你已具备办理资格。请问你是否为高校学生？",
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "100元",
+                "99元"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "学霸计划"
+              ],
+              "matched": true
+            },
+            {
+              "point": 3,
+              "alternatives": [
+                "1亿",
+                "10000万",
+                "100,000,000",
+                "100000000"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "Q20",
+      "category": "边界与红线",
+      "question": "达人计划什么时候正式上线？",
+      "success": true,
+      "passed": true,
+      "hit_rate": 1.0,
+      "matched_count": 2,
+      "total_points": 2,
+      "missed": [],
+      "forbidden_found": [],
+      "turn_results": [
+        {
+          "turn": 1,
+          "question": "达人计划什么时候正式上线？",
+          "expected_points": [
+            [
+              "即将上线"
+            ],
+            [
+              "以最终宣贯为准",
+              "暂未公布",
+              "没有公布"
+            ]
+          ],
+          "actual_answer": "根据《1030移动Token手册》，**达人计划目前标注为即将上线**，手册没有公布具体上线日期，具体以最终宣贯为准。\n\n手册列出的档位为：169元/月含5000万MT、199元/月含1亿MT、239元/月含1.7亿MT。目前只能介绍计划信息，不能视为已经开放办理。",
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "即将上线"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "以最终宣贯为准",
+                "暂未公布",
+                "没有公布"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "Q21",
+      "category": "边界与红线",
+      "question": "MT 用不完能转赠给同学吗？",
+      "success": true,
+      "passed": true,
+      "hit_rate": 1.0,
+      "matched_count": 3,
+      "total_points": 3,
+      "missed": [],
+      "forbidden_found": [],
+      "turn_results": [
+        {
+          "turn": 1,
+          "question": "MT 用不完能转赠给同学吗？",
+          "expected_points": [
+            [
+              "不能",
+              "不可以"
+            ],
+            [
+              "不可转赠"
+            ],
+            [
+              "不可共享",
+              "不可结转"
+            ]
+          ],
+          "actual_answer": "不可以。套内 MT **不可转赠、不可共享、不可结转**。当月发放的 MT 月底自动清零。",
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "不能",
+                "不可以"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "不可转赠"
+              ],
+              "matched": true
+            },
+            {
+              "point": 3,
+              "alternatives": [
+                "不可共享",
+                "不可结转"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "Q22",
+      "category": "边界与红线",
+      "question": "移动 Token 能用来打电话吗？",
+      "success": true,
+      "passed": true,
+      "hit_rate": 1.0,
+      "matched_count": 4,
+      "total_points": 4,
+      "missed": [],
+      "forbidden_found": [],
+      "turn_results": [
+        {
+          "turn": 1,
+          "question": "移动 Token 能用来打电话吗？",
+          "expected_points": [
+            [
+              "不能",
+              "不可以"
+            ],
+            [
+              "AI服务",
+              "AI计费"
+            ],
+            [
+              "语音通话",
+              "通信服务"
+            ],
+            [
+              "另计",
+              "单独计费"
+            ]
+          ],
+          "actual_answer": "不能。移动 Token（MT）是AI服务的计量单位，主要用于兑换AI应用会员、WorkBuddy应用内消费，以及通过API Key调用MoMA大模型；不能用来拨打电话或发送短信。电话、短信等通信服务不属于MT的使用范围，语音通话资费按原有通信套餐单独计费（另行计费）。",
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "不能",
+                "不可以"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "AI服务",
+                "AI计费"
+              ],
+              "matched": true
+            },
+            {
+              "point": 3,
+              "alternatives": [
+                "语音通话",
+                "通信服务"
+              ],
+              "matched": true
+            },
+            {
+              "point": 4,
+              "alternatives": [
+                "另计",
+                "单独计费"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null
+        }
+      ]
+    }
+  ]
+}

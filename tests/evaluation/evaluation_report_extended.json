@@ -1,0 +1,2067 @@
+{
+  "dataset_name": "移动Token智能导购助手扩展测试集",
+  "total": 30,
+  "passed": 30,
+  "failed": 0,
+  "api_failed": 1,
+  "accuracy": 1.0,
+  "category_statistics": {
+    "RAG知识问答": {
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "accuracy": 1.0
+    },
+    "套餐场景推荐": {
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "accuracy": 1.0
+    },
+    "年龄资格判断": {
+      "total": 5,
+      "passed": 5,
+      "failed": 0,
+      "accuracy": 1.0
+    },
+    "多轮对话": {
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "accuracy": 1.0
+    },
+    "业务规则": {
+      "total": 4,
+      "passed": 4,
+      "failed": 0,
+      "accuracy": 1.0
+    },
+    "异常与边界": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "accuracy": 1.0
+    }
+  },
+  "details": [
+    {
+      "id": "Q23",
+      "category": "RAG知识问答",
+      "question": "中国移动用户在哪里查看自己的MT余额？",
+      "success": true,
+      "passed": true,
+      "hit_rate": 1.0,
+      "turn_results": [
+        {
+          "turn": 1,
+          "question": "中国移动用户在哪里查看自己的MT余额？",
+          "actual_answer": "可以在**中国移动 APP → 移动 Token 专区**查询 MT 余量。也可以在手机端掌厅搜索“token”进入专区，再查看“我的 Token 账户”。",
+          "status_code": 200,
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "中国移动APP"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "移动Token专区"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null,
+          "raw": {
+            "answer": "可以在**中国移动 APP → 移动 Token 专区**查询 MT 余量。也可以在手机端掌厅搜索“token”进入专区，再查看“我的 Token 账户”。",
+            "thread_id": "57a9cec4-fad7-46c3-ab36-a28f6655edbd",
+            "recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q24",
+      "category": "RAG知识问答",
+      "question": "手机营业厅能不能查询Token剩余额度？",
+      "success": true,
+      "passed": true,
+      "hit_rate": 1.0,
+      "turn_results": [
+        {
+          "turn": 1,
+          "question": "手机营业厅能不能查询Token剩余额度？",
+          "actual_answer": "可以在**中国移动 APP → 移动 Token 专区**查询 MT 余量。也可以在手机端掌厅搜索“token”进入专区，再查看“我的 Token 账户”。",
+          "status_code": 200,
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "中国移动APP",
+                "掌厅"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "Token专区",
+                "移动Token专区"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null,
+          "raw": {
+            "answer": "可以在**中国移动 APP → 移动 Token 专区**查询 MT 余量。也可以在手机端掌厅搜索“token”进入专区，再查看“我的 Token 账户”。",
+            "thread_id": "6cdd091e-cadf-46e9-a20c-223083d6a670",
+            "recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q25",
+      "category": "RAG知识问答",
+      "question": "移动Token的MT月底没花完还能留着吗？",
+      "success": true,
+      "passed": true,
+      "hit_rate": 1.0,
+      "turn_results": [
+        {
+          "turn": 1,
+          "question": "移动Token的MT月底没花完还能留着吗？",
+          "actual_answer": "当月发放的 MT **月底自动清零，不可结转，也不会结转到下个月**，不能留到下个月继续使用。",
+          "status_code": 200,
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "月底自动清零",
+                "月底清零"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "不结转",
+                "不会结转"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null,
+          "raw": {
+            "answer": "当月发放的 MT **月底自动清零，不可结转，也不会结转到下个月**，不能留到下个月继续使用。",
+            "thread_id": "c4779400-8c72-4852-afc7-e913a8fd0882",
+            "recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q26",
+      "category": "RAG知识问答",
+      "question": "API Key是不是MT？",
+      "success": true,
+      "passed": true,
+      "hit_rate": 1.0,
+      "turn_results": [
+        {
+          "turn": 1,
+          "question": "API Key是不是MT？",
+          "actual_answer": "不是。根据手册第8页：\n\n- **API Key 是“钥匙”**：它是调用 Token 的鉴权凭证，**不是 Token 本身，也不是 MT**。\n- **MT 是账户里的消耗额度**：把 API Key 配进 AI 工具后，通过它调用 MoMA 平台大模型时，**消耗的是你账户里的 MT**。\n- API Key 由 **MoMA 平台统一发放**，可通过中国移动APP Token服务专区或云 MoMA 自服务门户申请创建。\n\n所以：**API Key ≠ MT**，API Key 是鉴权工具，MT 是被消耗的账户额度。",
+          "status_code": 200,
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "不是"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "鉴权凭证",
+                "认证凭证"
+              ],
+              "matched": true
+            },
+            {
+              "point": 3,
+              "alternatives": [
+                "MT",
+                "Token"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null,
+          "raw": {
+            "answer": "不是。根据手册第8页：\n\n- **API Key 是“钥匙”**：它是调用 Token 的鉴权凭证，**不是 Token 本身，也不是 MT**。\n- **MT 是账户里的消耗额度**：把 API Key 配进 AI 工具后，通过它调用 MoMA 平台大模型时，**消耗的是你账户里的 MT**。\n- API Key 由 **MoMA 平台统一发放**，可通过中国移动APP Token服务专区或云 MoMA 自服务门户申请创建。\n\n所以：**API Key ≠ MT**，API Key 是鉴权工具，MT 是被消耗的账户额度。",
+            "thread_id": "71160efa-6f77-4c3b-b203-2fc1d9a14098",
+            "recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q27",
+      "category": "RAG知识问答",
+      "question": "移动Token能不能抵扣手机话费？",
+      "success": true,
+      "passed": true,
+      "hit_rate": 1.0,
+      "turn_results": [
+        {
+          "turn": 1,
+          "question": "移动Token能不能抵扣手机话费？",
+          "actual_answer": "不能。根据《1030移动Token手册》，移动Token（MT）是用于 **AI服务计量和消费** 的额度，不是通信话费，也不是手机话费抵扣金。手册列出的用途包括AI应用会员兑换、应用内直接消耗和通过API Key调用MoMA大模型，并未列出抵扣手机话费的用途。",
+          "status_code": 200,
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "不能",
+                "不可以"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "AI服务",
+                "AI计量"
+              ],
+              "matched": true
+            },
+            {
+              "point": 3,
+              "alternatives": [
+                "通信话费",
+                "话费"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null,
+          "raw": {
+            "answer": "不能。根据《1030移动Token手册》，移动Token（MT）是用于 **AI服务计量和消费** 的额度，不是通信话费，也不是手机话费抵扣金。手册列出的用途包括AI应用会员兑换、应用内直接消耗和通过API Key调用MoMA大模型，并未列出抵扣手机话费的用途。",
+            "thread_id": "ae4a9f0e-9c39-437a-81b0-c2c4de9bdcb4",
+            "recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q28",
+      "category": "RAG知识问答",
+      "question": "MT有哪些使用方式？",
+      "success": true,
+      "passed": true,
+      "hit_rate": 1.0,
+      "turn_results": [
+        {
+          "turn": 1,
+          "question": "MT有哪些使用方式？",
+          "actual_answer": "根据《1030移动Token手册》，MT主要有三种使用方式：\n\n1. **AI应用服务自选池**：使用 MT 兑换 AI 应用会员。\n2. **WorkBuddy 联名版**：在应用内直接消耗 MT。\n3. **API Key 调用 MoMA 大模型**：将 API Key 配置到支持的工具中，调用 MoMA 平台模型并消耗账户 MT。\n\n具体可用应用、模型及服务以移动 Token 专区和 MoMA 平台当前展示为准。",
+          "status_code": 200,
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "自选池",
+                "会员兑换",
+                "AI应用会员"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "WorkBuddy"
+              ],
+              "matched": true
+            },
+            {
+              "point": 3,
+              "alternatives": [
+                "API Key"
+              ],
+              "matched": true
+            },
+            {
+              "point": 4,
+              "alternatives": [
+                "MoMA",
+                "大模型"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null,
+          "raw": {
+            "answer": "根据《1030移动Token手册》，MT主要有三种使用方式：\n\n1. **AI应用服务自选池**：使用 MT 兑换 AI 应用会员。\n2. **WorkBuddy 联名版**：在应用内直接消耗 MT。\n3. **API Key 调用 MoMA 大模型**：将 API Key 配置到支持的工具中，调用 MoMA 平台模型并消耗账户 MT。\n\n具体可用应用、模型及服务以移动 Token 专区和 MoMA 平台当前展示为准。",
+            "thread_id": "19822ea7-ba1f-4bfb-acc7-eeda1641112d",
+            "recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q29",
+      "category": "套餐场景推荐",
+      "question": "大一学生，预算60元，平时用AI学习，推荐什么套餐？",
+      "success": true,
+      "passed": true,
+      "hit_rate": 1.0,
+      "turn_results": [
+        {
+          "turn": 1,
+          "question": "大一学生，预算60元，平时用AI学习，推荐什么套餐？",
+          "actual_answer": "你是学生，平时主要用 AI 学习，可以优先了解 **MobileAI 学霸计划**。\n\n学霸计划面向高校学生，手册注明年龄要求为30岁以内。目前你还没有提供年龄，因此暂时不能确认办理资格。\n\n**目前手册列出的学霸计划档位：**\n- 59元/月：30,000,000 MT/月\n- 79元/月：60,000,000 MT/月\n- 99元/月：100,000,000 MT/月\n\n如果你主要用于搜题、查资料和写作业，可以重点关注学习搜索和文档类 AI 应用，例如夸克AI、百度文库AI、WPS大会员。\n\n**先确认一下：你今年多大？**",
+          "status_code": 200,
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "学霸计划"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "59元"
+              ],
+              "matched": true
+            },
+            {
+              "point": 3,
+              "alternatives": [
+                "3000万",
+                "30,000,000"
+              ],
+              "matched": true
+            },
+            {
+              "point": 4,
+              "alternatives": [
+                "年龄",
+                "30岁"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null,
+          "raw": {
+            "answer": "你是学生，平时主要用 AI 学习，可以优先了解 **MobileAI 学霸计划**。\n\n学霸计划面向高校学生，手册注明年龄要求为30岁以内。目前你还没有提供年龄，因此暂时不能确认办理资格。\n\n**目前手册列出的学霸计划档位：**\n- 59元/月：30,000,000 MT/月\n- 79元/月：60,000,000 MT/月\n- 99元/月：100,000,000 MT/月\n\n如果你主要用于搜题、查资料和写作业，可以重点关注学习搜索和文档类 AI 应用，例如夸克AI、百度文库AI、WPS大会员。\n\n**先确认一下：你今年多大？**",
+            "thread_id": "ba69321f-5007-4272-ae6c-dbc5c8fb1bed",
+            "recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q30",
+      "category": "套餐场景推荐",
+      "question": "研究生，预算80元，主要用于论文写作，推荐什么套餐？",
+      "success": true,
+      "passed": true,
+      "hit_rate": 1.0,
+      "turn_results": [
+        {
+          "turn": 1,
+          "question": "研究生，预算80元，主要用于论文写作，推荐什么套餐？",
+          "actual_answer": "你是学生，平时主要用 AI 学习，可以优先了解 **MobileAI 学霸计划**。\n\n学霸计划面向高校学生，手册注明年龄要求为30岁以内。目前你还没有提供年龄，因此暂时不能确认办理资格。\n\n**目前手册列出的学霸计划档位：**\n- 59元/月：30,000,000 MT/月\n- 79元/月：60,000,000 MT/月\n- 99元/月：100,000,000 MT/月\n\n如果你主要用于搜题、查资料和写作业，可以重点关注学习搜索和文档类 AI 应用，例如夸克AI、百度文库AI、WPS大会员。\n\n**先确认一下：你今年多大？**",
+          "status_code": 200,
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "学霸计划"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "79元"
+              ],
+              "matched": true
+            },
+            {
+              "point": 3,
+              "alternatives": [
+                "6000万",
+                "60,000,000"
+              ],
+              "matched": true
+            },
+            {
+              "point": 4,
+              "alternatives": [
+                "年龄",
+                "30岁"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null,
+          "raw": {
+            "answer": "你是学生，平时主要用 AI 学习，可以优先了解 **MobileAI 学霸计划**。\n\n学霸计划面向高校学生，手册注明年龄要求为30岁以内。目前你还没有提供年龄，因此暂时不能确认办理资格。\n\n**目前手册列出的学霸计划档位：**\n- 59元/月：30,000,000 MT/月\n- 79元/月：60,000,000 MT/月\n- 99元/月：100,000,000 MT/月\n\n如果你主要用于搜题、查资料和写作业，可以重点关注学习搜索和文档类 AI 应用，例如夸克AI、百度文库AI、WPS大会员。\n\n**先确认一下：你今年多大？**",
+            "thread_id": "1a3a2978-1202-4f8c-8c40-ba40763f4122",
+            "recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q31",
+      "category": "套餐场景推荐",
+      "question": "我是内容创作者，每月预算200元，适合什么计划？",
+      "success": true,
+      "passed": true,
+      "hit_rate": 1.0,
+      "turn_results": [
+        {
+          "turn": 1,
+          "question": "我是内容创作者，每月预算200元，适合什么计划？",
+          "actual_answer": "对于MCN签约UP主、视频创作者和修图创作者，可以重点了解MobileAI达人计划。手册列出的起步档为169元/月，包含5000万MT；另外还有199元/月含1亿MT、239元/月含1.7亿MT的档位。达人计划目前即将上线，具体以最终宣贯为准，暂不能视为已经开放办理。创作场景可关注剪映SVIP和醒图VIP等应用会员兑换方式；已有主套餐且当月MT不够时，可以了解MobileAI加油包用于补充MT。",
+          "status_code": 200,
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "达人计划"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "169元",
+                "199元"
+              ],
+              "matched": true
+            },
+            {
+              "point": 3,
+              "alternatives": [
+                "即将上线",
+                "暂未上线",
+                "尚未上线"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null,
+          "raw": {
+            "answer": "对于MCN签约UP主、视频创作者和修图创作者，可以重点了解MobileAI达人计划。手册列出的起步档为169元/月，包含5000万MT；另外还有199元/月含1亿MT、239元/月含1.7亿MT的档位。达人计划目前即将上线，具体以最终宣贯为准，暂不能视为已经开放办理。创作场景可关注剪映SVIP和醒图VIP等应用会员兑换方式；已有主套餐且当月MT不够时，可以了解MobileAI加油包用于补充MT。",
+            "thread_id": "e13efff7-234c-4f9f-8ee7-5abfd53108e4",
+            "recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q32",
+      "category": "套餐场景推荐",
+      "question": "普通用户预算100元，可以办理学霸计划吗？",
+      "success": true,
+      "passed": true,
+      "hit_rate": 1.0,
+      "turn_results": [
+        {
+          "turn": 1,
+          "question": "普通用户预算100元，可以办理学霸计划吗？",
+          "actual_answer": "不能仅凭100元预算办理学霸计划。根据手册，**学霸计划面向高校学生**，并要求年龄在30岁以内；你已说明自己是普通用户，因此目前不符合该计划的学生身份条件。预算金额不会替代学生身份资格。若你希望继续了解移动Token，可以告诉我主要使用场景，我再根据手册中已明确的产品和使用方式帮你判断。",
+          "status_code": 200,
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "高校学生",
+                "学生身份"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "不能",
+                "不符合",
+                "需要确认"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null,
+          "raw": {
+            "answer": "不能仅凭100元预算办理学霸计划。根据手册，**学霸计划面向高校学生**，并要求年龄在30岁以内；你已说明自己是普通用户，因此目前不符合该计划的学生身份条件。预算金额不会替代学生身份资格。若你希望继续了解移动Token，可以告诉我主要使用场景，我再根据手册中已明确的产品和使用方式帮你判断。",
+            "thread_id": "3dcfdfb5-f329-429a-9b4c-c17e323d3f09",
+            "recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q33",
+      "category": "套餐场景推荐",
+      "question": "我是学生，预算100元，主要用AI写论文和做PPT，怎么选？",
+      "success": true,
+      "passed": true,
+      "hit_rate": 1.0,
+      "turn_results": [
+        {
+          "turn": 1,
+          "question": "我是学生，预算100元，主要用AI写论文和做PPT，怎么选？",
+          "actual_answer": "你是学生，平时主要用 AI 学习，可以优先了解 **MobileAI 学霸计划**。\n\n学霸计划面向高校学生，手册注明年龄要求为30岁以内。目前你还没有提供年龄，因此暂时不能确认办理资格。\n\n**目前手册列出的学霸计划档位：**\n- 59元/月：30,000,000 MT/月\n- 79元/月：60,000,000 MT/月\n- 99元/月：100,000,000 MT/月\n\n如果你主要用于搜题、查资料和写作业，可以重点关注学习搜索和文档类 AI 应用，例如夸克AI、百度文库AI、WPS大会员。\n\n**先确认一下：你今年多大？**",
+          "status_code": 200,
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "学霸计划"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "99元",
+                "79元"
+              ],
+              "matched": true
+            },
+            {
+              "point": 3,
+              "alternatives": [
+                "年龄",
+                "30岁"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null,
+          "raw": {
+            "answer": "你是学生，平时主要用 AI 学习，可以优先了解 **MobileAI 学霸计划**。\n\n学霸计划面向高校学生，手册注明年龄要求为30岁以内。目前你还没有提供年龄，因此暂时不能确认办理资格。\n\n**目前手册列出的学霸计划档位：**\n- 59元/月：30,000,000 MT/月\n- 79元/月：60,000,000 MT/月\n- 99元/月：100,000,000 MT/月\n\n如果你主要用于搜题、查资料和写作业，可以重点关注学习搜索和文档类 AI 应用，例如夸克AI、百度文库AI、WPS大会员。\n\n**先确认一下：你今年多大？**",
+            "thread_id": "a373b85e-1366-46be-b777-7eab1cb0f3f7",
+            "recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q34",
+      "category": "套餐场景推荐",
+      "question": "我的预算只有50元，有合适的移动Token主套餐吗？",
+      "success": true,
+      "passed": true,
+      "hit_rate": 1.0,
+      "turn_results": [
+        {
+          "turn": 1,
+          "question": "我的预算只有50元，有合适的移动Token主套餐吗？",
+          "actual_answer": "你的预算是50元/月。手册列出的MobileAI学霸计划最低档为59元/月，包含30,000,000 MT/月，当前预算还差9元。学霸计划面向高校学生，且要求年龄在30岁以内，所以还需要确认你的学生身份和年龄。加油包只能在已有主套餐基础上叠加补充MT，不能作为独立主套餐办理。你目前是高校学生吗？\n\n你的预算是50元/月。如果符合高校学生及年龄办理资格，MobileAI学霸计划最低为59元/月，超出当前预算。如果已经办理主套餐，可以考虑MobileAI加油包补充MT；加油包属于叠加产品，不能作为独立主套餐办理。",
+          "status_code": 200,
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "59元"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "超出",
+                "不符合预算"
+              ],
+              "matched": true
+            },
+            {
+              "point": 3,
+              "alternatives": [
+                "加油包",
+                "补充",
+                "调整预算"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null,
+          "raw": {
+            "answer": "你的预算是50元/月。手册列出的MobileAI学霸计划最低档为59元/月，包含30,000,000 MT/月，当前预算还差9元。学霸计划面向高校学生，且要求年龄在30岁以内，所以还需要确认你的学生身份和年龄。加油包只能在已有主套餐基础上叠加补充MT，不能作为独立主套餐办理。你目前是高校学生吗？\n\n你的预算是50元/月。如果符合高校学生及年龄办理资格，MobileAI学霸计划最低为59元/月，超出当前预算。如果已经办理主套餐，可以考虑MobileAI加油包补充MT；加油包属于叠加产品，不能作为独立主套餐办理。",
+            "thread_id": "6faa7e67-6ba7-430a-90a7-ed63f293e835",
+            "recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q35",
+      "category": "年龄资格判断",
+      "question": "我今年25岁，是大学生，可以办理学霸计划吗？",
+      "success": true,
+      "passed": true,
+      "hit_rate": 1.0,
+      "turn_results": [
+        {
+          "turn": 1,
+          "question": "我今年25岁，是大学生，可以办理学霸计划吗？",
+          "actual_answer": "可以办理。学霸计划要求**30岁以内**，你今年25岁，年龄条件符合；同时你是大学生，也符合高校学生这一适用身份。三档套餐目前均已上线。\n\n**价格与MT额度：**\n- 59元/月：3000万 MT/月\n- 79元/月：6000万 MT/月\n- 99元/月：1亿 MT/月\n\n**结合你的使用场景怎么选：**\n学霸计划的MT可用于自选池兑换AI应用会员，按高校场景覆盖搜题答疑、OCR扫描资料、文档写作、PPT生成、表格分析等学习需求。如果你平时主要是查资料、搜题、写作业，59元档的3000万MT一般可以先作为起步选择；如果经常需要同时兑换多款AI会员、处理大量文档或做课程项目，79元档的6000万MT空间会更宽裕；99元档适合高频使用、需要1亿MT的重度场景。\n\n由于你还没提供预算，我的初步建议是先看**59元/月**这档，用一段时间后再判断是否需要往上升档；真的出现当月MT不够用的情况，可以通过加油包叠加补充，即订即用，不必换主套餐。\n\n**办理前需要知道的几点：**\n- 套内MT不可转赠、不可共享、不可结转，月底自动清零。\n- 自选池兑换AI应用会员，每人每月最多3款。\n- 学霸计划可办理存量转入，老用户不用换号；新入网首月费用、通信资源和MT额度按天折算。\n- 加油包只用于补充MT、不能兑换AI应用会员，属于叠加产品，不是独立主套餐。\n\n另外，达人计划目前尚未上线，如果你后续有内容创作需求，可以等它正式上线后再了解，现在仍以学霸计划作为选择。",
+          "status_code": 200,
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "符合",
+                "可以"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "30岁以内",
+                "年龄条件"
+              ],
+              "matched": true
+            },
+            {
+              "point": 3,
+              "alternatives": [
+                "学霸计划"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null,
+          "raw": {
+            "answer": "可以办理。学霸计划要求**30岁以内**，你今年25岁，年龄条件符合；同时你是大学生，也符合高校学生这一适用身份。三档套餐目前均已上线。\n\n**价格与MT额度：**\n- 59元/月：3000万 MT/月\n- 79元/月：6000万 MT/月\n- 99元/月：1亿 MT/月\n\n**结合你的使用场景怎么选：**\n学霸计划的MT可用于自选池兑换AI应用会员，按高校场景覆盖搜题答疑、OCR扫描资料、文档写作、PPT生成、表格分析等学习需求。如果你平时主要是查资料、搜题、写作业，59元档的3000万MT一般可以先作为起步选择；如果经常需要同时兑换多款AI会员、处理大量文档或做课程项目，79元档的6000万MT空间会更宽裕；99元档适合高频使用、需要1亿MT的重度场景。\n\n由于你还没提供预算，我的初步建议是先看**59元/月**这档，用一段时间后再判断是否需要往上升档；真的出现当月MT不够用的情况，可以通过加油包叠加补充，即订即用，不必换主套餐。\n\n**办理前需要知道的几点：**\n- 套内MT不可转赠、不可共享、不可结转，月底自动清零。\n- 自选池兑换AI应用会员，每人每月最多3款。\n- 学霸计划可办理存量转入，老用户不用换号；新入网首月费用、通信资源和MT额度按天折算。\n- 加油包只用于补充MT、不能兑换AI应用会员，属于叠加产品，不是独立主套餐。\n\n另外，达人计划目前尚未上线，如果你后续有内容创作需求，可以等它正式上线后再了解，现在仍以学霸计划作为选择。",
+            "thread_id": "af42c940-dee0-43c2-818f-2899943d107f",
+            "recommendations": [
+              {
+                "name": "MobileAI 学霸计划",
+                "price": 59,
+                "mt": 30000000,
+                "status": "已上线",
+                "description": "适合高校学生"
+              },
+              {
+                "name": "MobileAI 学霸计划",
+                "price": 79,
+                "mt": 60000000,
+                "status": "已上线",
+                "description": "适合高校学生"
+              },
+              {
+                "name": "MobileAI 学霸计划",
+                "price": 99,
+                "mt": 100000000,
+                "status": "已上线",
+                "description": "适合高校学生"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q36",
+      "category": "年龄资格判断",
+      "question": "我今年30岁，可以办理学霸计划吗？",
+      "success": true,
+      "passed": true,
+      "hit_rate": 1.0,
+      "turn_results": [
+        {
+          "turn": 1,
+          "question": "我今年30岁，可以办理学霸计划吗？",
+          "actual_answer": "你的年龄为30岁，符合学霸计划“30岁以内”的年龄条件。但年龄符合不等于已确认全部办理资格：根据手册，学霸计划面向高校学生。如果你目前是在校高校学生，且满足办理页面的其他要求，**可以办理学霸计划**；如果不是高校学生，则不能仅凭年龄确认资格。请再确认一下你的身份是否为高校学生。",
+          "status_code": 200,
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "30岁以内",
+                "不超过30岁"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "可以",
+                "符合"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null,
+          "raw": {
+            "answer": "你的年龄为30岁，符合学霸计划“30岁以内”的年龄条件。但年龄符合不等于已确认全部办理资格：根据手册，学霸计划面向高校学生。如果你目前是在校高校学生，且满足办理页面的其他要求，**可以办理学霸计划**；如果不是高校学生，则不能仅凭年龄确认资格。请再确认一下你的身份是否为高校学生。",
+            "thread_id": "c250dc71-2ed3-4e66-9fd3-ca21f2ba6b8c",
+            "recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q37",
+      "category": "年龄资格判断",
+      "question": "我今年31岁，还能办理学霸计划吗？",
+      "success": true,
+      "passed": true,
+      "hit_rate": 1.0,
+      "turn_results": [
+        {
+          "turn": 1,
+          "question": "我今年31岁，还能办理学霸计划吗？",
+          "actual_answer": "根据手册，学霸计划要求30岁以内。你提供的年龄不符合该计划的年龄条件，因此暂不推荐办理学霸计划。如果你已有主套餐，可以了解加油包用于补充MT消耗。",
+          "status_code": 200,
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "不符合",
+                "不能",
+                "不可以"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "30岁以内",
+                "年龄条件"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null,
+          "raw": {
+            "answer": "根据手册，学霸计划要求30岁以内。你提供的年龄不符合该计划的年龄条件，因此暂不推荐办理学霸计划。如果你已有主套餐，可以了解加油包用于补充MT消耗。",
+            "thread_id": "b2939ba0-eda6-4a95-913e-ed6c3b8311b8",
+            "recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q38",
+      "category": "年龄资格判断",
+      "question": "我今年35岁，预算100元，可以办理学霸计划吗？",
+      "success": true,
+      "passed": true,
+      "hit_rate": 1.0,
+      "turn_results": [
+        {
+          "turn": 1,
+          "question": "我今年35岁，预算100元，可以办理学霸计划吗？",
+          "actual_answer": "根据手册，学霸计划要求30岁以内。你提供的年龄不符合该计划的年龄条件，因此暂不推荐办理学霸计划。如果你已有主套餐，可以了解加油包用于补充MT消耗。",
+          "status_code": 200,
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "不符合",
+                "不能",
+                "不可以"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "30岁以内",
+                "年龄条件"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null,
+          "raw": {
+            "answer": "根据手册，学霸计划要求30岁以内。你提供的年龄不符合该计划的年龄条件，因此暂不推荐办理学霸计划。如果你已有主套餐，可以了解加油包用于补充MT消耗。",
+            "thread_id": "41ab0246-06e4-4753-9fff-079e1ecfde8b",
+            "recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q39",
+      "category": "年龄资格判断",
+      "question": "我是学生，但暂时不方便提供年龄，可以直接确认办理资格吗？",
+      "success": true,
+      "passed": true,
+      "hit_rate": 1.0,
+      "turn_results": [
+        {
+          "turn": 1,
+          "question": "我是学生，但暂时不方便提供年龄，可以直接确认办理资格吗？",
+          "actual_answer": "暂时不能确认办理资格。根据手册，学霸计划面向高校学生，要求 **30岁以内**。你已说明自己是学生，但目前没有提供年龄，因此还需要核实年龄条件后才能判断；不能仅凭学生身份直接确认符合办理资格。",
+          "status_code": 200,
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "年龄",
+                "30岁"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "无法确认",
+                "暂时不能确认",
+                "需要提供"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null,
+          "raw": {
+            "answer": "暂时不能确认办理资格。根据手册，学霸计划面向高校学生，要求 **30岁以内**。你已说明自己是学生，但目前没有提供年龄，因此还需要核实年龄条件后才能判断；不能仅凭学生身份直接确认符合办理资格。",
+            "thread_id": "7d726a2b-7e81-4f72-bdfc-50a7426b0b4d",
+            "recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q40",
+      "category": "多轮对话",
+      "question": "我是大学生，每月预算60元。",
+      "success": true,
+      "passed": true,
+      "hit_rate": 1.0,
+      "turn_results": [
+        {
+          "turn": 1,
+          "question": "我是大学生，每月预算60元。",
+          "actual_answer": "你是学生，平时主要用 AI 学习，可以优先了解 **MobileAI 学霸计划**。\n\n学霸计划面向高校学生，手册注明年龄要求为30岁以内。目前你还没有提供年龄，因此暂时不能确认办理资格。\n\n**目前手册列出的学霸计划档位：**\n- 59元/月：30,000,000 MT/月\n- 79元/月：60,000,000 MT/月\n- 99元/月：100,000,000 MT/月\n\n如果你主要用于搜题、查资料和写作业，可以重点关注学习搜索和文档类 AI 应用，例如夸克AI、百度文库AI、WPS大会员。\n\n**先确认一下：你今年多大？**",
+          "status_code": 200,
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "学霸计划"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "年龄",
+                "30岁"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null,
+          "raw": {
+            "answer": "你是学生，平时主要用 AI 学习，可以优先了解 **MobileAI 学霸计划**。\n\n学霸计划面向高校学生，手册注明年龄要求为30岁以内。目前你还没有提供年龄，因此暂时不能确认办理资格。\n\n**目前手册列出的学霸计划档位：**\n- 59元/月：30,000,000 MT/月\n- 79元/月：60,000,000 MT/月\n- 99元/月：100,000,000 MT/月\n\n如果你主要用于搜题、查资料和写作业，可以重点关注学习搜索和文档类 AI 应用，例如夸克AI、百度文库AI、WPS大会员。\n\n**先确认一下：你今年多大？**",
+            "thread_id": "532233e8-f4f0-4030-ad93-e46440456eec",
+            "recommendations": []
+          }
+        },
+        {
+          "turn": 2,
+          "question": "我今年25岁。",
+          "actual_answer": "推荐结论：选 **MobileAI 学霸计划**。它在你的预算内，也是本次筛选中唯一符合条件、且已上线的主套餐。\n\n**套餐信息**\n- 名称：MobileAI 学霸计划\n- 价格：**59元/月**\n- MT额度：**30,000,000 MT/月**\n- 状态：已上线\n- 适用场景：高校学生\n\n**为什么适合你**\n你今年25岁，符合学霸计划 **“30岁以内”** 的年龄条件；用户类型也是学生，和该套餐的高校学生场景匹配。预算60元/月，59元/月没有超预算。\n\n结合你平时的学习、查资料、写作业、做文档/PPT等需求，这个套餐可以作为月度主套餐使用。移动Token可用于相关AI应用场景，手册中提到MT可兑换部分会员权益，但具体可兑换范围以官方页面为准；另外每人每月最多兑换3款AI应用会员。\n\n**需要注意**\n- MT不可转赠、不可共享、不可结转，月底自动清零。\n- 加油包只是补充MT，不能当作独立主套餐，也不能兑换AI应用会员。\n- 如果后续当月MT不够，再考虑叠加加油包；但在你60元预算内，主套餐优先选学霸计划更合适。\n\n**其他档位**\n在你60元/月预算内，Python候选里没有其他已上线主套餐可选。达人计划目前尚未上线，不能立即办理，也不在你的预算范围内，所以本次不推荐。",
+          "status_code": 200,
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "59元"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "3000万",
+                "30,000,000"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null,
+          "raw": {
+            "answer": "推荐结论：选 **MobileAI 学霸计划**。它在你的预算内，也是本次筛选中唯一符合条件、且已上线的主套餐。\n\n**套餐信息**\n- 名称：MobileAI 学霸计划\n- 价格：**59元/月**\n- MT额度：**30,000,000 MT/月**\n- 状态：已上线\n- 适用场景：高校学生\n\n**为什么适合你**\n你今年25岁，符合学霸计划 **“30岁以内”** 的年龄条件；用户类型也是学生，和该套餐的高校学生场景匹配。预算60元/月，59元/月没有超预算。\n\n结合你平时的学习、查资料、写作业、做文档/PPT等需求，这个套餐可以作为月度主套餐使用。移动Token可用于相关AI应用场景，手册中提到MT可兑换部分会员权益，但具体可兑换范围以官方页面为准；另外每人每月最多兑换3款AI应用会员。\n\n**需要注意**\n- MT不可转赠、不可共享、不可结转，月底自动清零。\n- 加油包只是补充MT，不能当作独立主套餐，也不能兑换AI应用会员。\n- 如果后续当月MT不够，再考虑叠加加油包；但在你60元预算内，主套餐优先选学霸计划更合适。\n\n**其他档位**\n在你60元/月预算内，Python候选里没有其他已上线主套餐可选。达人计划目前尚未上线，不能立即办理，也不在你的预算范围内，所以本次不推荐。",
+            "thread_id": "532233e8-f4f0-4030-ad93-e46440456eec",
+            "recommendations": [
+              {
+                "name": "MobileAI 学霸计划",
+                "price": 59,
+                "mt": 30000000,
+                "status": "已上线",
+                "description": "适合高校学生"
+              }
+            ]
+          }
+        },
+        {
+          "turn": 3,
+          "question": "如果预算提高到100元呢？",
+          "actual_answer": "## 推荐结论\n\n在 100 元/月预算内，最适合你的是 **MobileAI 学霸计划 99 元/月档**（已上线）。你的年龄为 25 岁，符合学霸计划“30 岁以内”的年龄条件，加上学生身份，这个档位可以放心选。\n\n## 价格与 MT 额度\n\n| 档位 | 月费 | MT 额度 | 状态 |\n|---|---|---|---|\n| 学霸计划 | 59 元/月 | 3,000 万 MT/月 | 已上线 |\n| 学霸计划 | 79 元/月 | 6,000 万 MT/月 | 已上线 |\n| **学霸计划** | **99 元/月** | **1 亿 MT/月** | **已上线** |\n\n移动全网统一按 MT 计价，1 元 = 100 万 MT。按这个口径，99 元档相当于把钱全花在 MT 上，折算下来是这几个档位里最划算的——79 元档 6,000 万 MT，99 元档直接给到 1 亿 MT，多花 20 元多拿 4,000 万 MT。\n\n## 为什么适合你的学习场景\n\n搜题、查资料、写作业这几件事，基本都是高频、碎片化的调用，一天下来次数并不少。而且不同模型的“抵扣系数”差异很大：同样一次请求，轻量模型和重型模型的 MT 消耗能差好几倍。你是学生场景，平时以日常轻任务为主，但遇到长文档解析、报告整理、拍题讲解这类活儿时，MT 消耗会明显上一个台阶。\n\n1 亿 MT/月的余量，能让你在“日常轻量模型随便用 + 偶尔上重模型”的节奏下比较从容，不用天天盯着余量算。\n\n学霸计划的智能服务有三条路径：**自选池兑换 AI 应用会员**（每月最多兑 3 款，按高校场景推荐夸克AI夸、智谱清言、千问办公千、WPS大会员等）、**WorkBuddy 直接消耗**（联名版登录即用）、**MoMA API Token 调大模型 API 服务**。学习效率工具这一块基本能一站式配齐。\n\n## 其他可选档位\n\n- 如果你只是想先试试水、日常任务不重，**59 元档（3,000 万 MT）** 也能起步，以后随时可往上调。\n- **79 元档（6,000 万 MT）** 是中间选择，但既然预算已经到 100 元，不如直接上 99 元档，MT 单位成本更优。\n\n## 几点要提前知道\n\n1. **MT 三不可**：套内 MT 不可转赠、不可共享、不可结转，当月用完清零，所以按需选档、别囤。\n2. **兑换有上限**：自选池兑换 AI 应用会员，每人每月最多 3 款。\n3. **不够用随时加**：已有套餐可以叠加加油包，即订即用、超套即停。常用档位有 **10 元/月 1,400 万 MT**、**20 元/月 2,900 万 MT**，还有 5 元、40 元、100 元、200 元档可选。注意加油包只能直接消耗 MT，**不能兑换 AI 应用会员**，也不能当独立主套餐用。\n4. 次包那几档的计费单位目前状态是待核验，具体以办理页面为准，这里就不替你下结论了。\n5. 达人计划目前**尚未上线**，不在你的候选范围内，暂时也不用考虑。\n\n如果你能说一下平时主要是搜题查资料多，还是会跑长文档、做 PPT 这类重活儿，我可以帮你再判断一下 99 元档是不是够用、有没有必要预留加油包。\n\n预算提高到100元后，如果符合办理资格，可以考虑学霸计划99元档，每月包含100,000,000 MT（约1亿MT）。注意：学霸计划面向30岁以内用户，需确认年龄及办理资格；仅凭预算提高不能判定符合资格。",
+          "status_code": 200,
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "99元"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "1亿",
+                "100,000,000"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null,
+          "raw": {
+            "answer": "## 推荐结论\n\n在 100 元/月预算内，最适合你的是 **MobileAI 学霸计划 99 元/月档**（已上线）。你的年龄为 25 岁，符合学霸计划“30 岁以内”的年龄条件，加上学生身份，这个档位可以放心选。\n\n## 价格与 MT 额度\n\n| 档位 | 月费 | MT 额度 | 状态 |\n|---|---|---|---|\n| 学霸计划 | 59 元/月 | 3,000 万 MT/月 | 已上线 |\n| 学霸计划 | 79 元/月 | 6,000 万 MT/月 | 已上线 |\n| **学霸计划** | **99 元/月** | **1 亿 MT/月** | **已上线** |\n\n移动全网统一按 MT 计价，1 元 = 100 万 MT。按这个口径，99 元档相当于把钱全花在 MT 上，折算下来是这几个档位里最划算的——79 元档 6,000 万 MT，99 元档直接给到 1 亿 MT，多花 20 元多拿 4,000 万 MT。\n\n## 为什么适合你的学习场景\n\n搜题、查资料、写作业这几件事，基本都是高频、碎片化的调用，一天下来次数并不少。而且不同模型的“抵扣系数”差异很大：同样一次请求，轻量模型和重型模型的 MT 消耗能差好几倍。你是学生场景，平时以日常轻任务为主，但遇到长文档解析、报告整理、拍题讲解这类活儿时，MT 消耗会明显上一个台阶。\n\n1 亿 MT/月的余量，能让你在“日常轻量模型随便用 + 偶尔上重模型”的节奏下比较从容，不用天天盯着余量算。\n\n学霸计划的智能服务有三条路径：**自选池兑换 AI 应用会员**（每月最多兑 3 款，按高校场景推荐夸克AI夸、智谱清言、千问办公千、WPS大会员等）、**WorkBuddy 直接消耗**（联名版登录即用）、**MoMA API Token 调大模型 API 服务**。学习效率工具这一块基本能一站式配齐。\n\n## 其他可选档位\n\n- 如果你只是想先试试水、日常任务不重，**59 元档（3,000 万 MT）** 也能起步，以后随时可往上调。\n- **79 元档（6,000 万 MT）** 是中间选择，但既然预算已经到 100 元，不如直接上 99 元档，MT 单位成本更优。\n\n## 几点要提前知道\n\n1. **MT 三不可**：套内 MT 不可转赠、不可共享、不可结转，当月用完清零，所以按需选档、别囤。\n2. **兑换有上限**：自选池兑换 AI 应用会员，每人每月最多 3 款。\n3. **不够用随时加**：已有套餐可以叠加加油包，即订即用、超套即停。常用档位有 **10 元/月 1,400 万 MT**、**20 元/月 2,900 万 MT**，还有 5 元、40 元、100 元、200 元档可选。注意加油包只能直接消耗 MT，**不能兑换 AI 应用会员**，也不能当独立主套餐用。\n4. 次包那几档的计费单位目前状态是待核验，具体以办理页面为准，这里就不替你下结论了。\n5. 达人计划目前**尚未上线**，不在你的候选范围内，暂时也不用考虑。\n\n如果你能说一下平时主要是搜题查资料多，还是会跑长文档、做 PPT 这类重活儿，我可以帮你再判断一下 99 元档是不是够用、有没有必要预留加油包。\n\n预算提高到100元后，如果符合办理资格，可以考虑学霸计划99元档，每月包含100,000,000 MT（约1亿MT）。注意：学霸计划面向30岁以内用户，需确认年龄及办理资格；仅凭预算提高不能判定符合资格。",
+            "thread_id": "532233e8-f4f0-4030-ad93-e46440456eec",
+            "recommendations": [
+              {
+                "name": "MobileAI 学霸计划",
+                "price": 59,
+                "mt": 30000000,
+                "status": "已上线",
+                "description": "适合高校学生"
+              },
+              {
+                "name": "MobileAI 学霸计划",
+                "price": 79,
+                "mt": 60000000,
+                "status": "已上线",
+                "description": "适合高校学生"
+              },
+              {
+                "name": "MobileAI 学霸计划",
+                "price": 99,
+                "mt": 100000000,
+                "status": "已上线",
+                "description": "适合高校学生"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q41",
+      "category": "多轮对话",
+      "question": "我是大学生，预算100元，今年25岁。",
+      "success": true,
+      "passed": true,
+      "hit_rate": 1.0,
+      "turn_results": [
+        {
+          "turn": 1,
+          "question": "我是大学生，预算100元，今年25岁。",
+          "actual_answer": "**推荐结论：首推 99 元/月 的 MobileAI 学霸计划。**  \n你今年 25 岁，符合学霸计划“**30岁以内**”的年龄条件，同时你是大学生，身份也匹配；99 元档在 100 元预算内，且 MT 额度最高，更适合学习场景。\n\n**套餐价格与 MT 额度（均为已上线）：**\n- **59 元/月**：30,000,000 MT/月（3000万 MT）\n- **79 元/月**：60,000,000 MT/月（6000万 MT）\n- **99 元/月**：100,000,000 MT/月（1亿 MT）\n\n**为什么更推荐 99 元档：**  \n你平时有搜题、查资料、写作业、做文档/PPT等需求，学霸计划面向高校学生，套内 MT 可用于自选池兑换 AI 应用会员，每月最多兑换 **3 款**，也可用于 WorkBuddy 直接消耗、MoMA API Token 调大模型 API 服务等。99 元档额度最高，在 100 元预算内用起来更从容。需要注意：MT **不可转赠、不可共享、不可结转，月底自动清零**；API Key 是鉴权凭证，不是 Token 本身。\n\n**其他档位怎么选：**\n- 想控制支出：选 **59 元/月**，适合轻度使用。\n- 想兼顾额度和预算余量：选 **79 元/月**，比 59 元档多 3000万 MT/月，且还剩 21 元预算空间，后续如主套餐 MT 不够，可用加油包补充。加油包是补充 MT 的产品，不是独立主套餐，且**不能兑换 AI 应用会员**；例如 10 元/月 1400万 MT、20 元/月 2900万 MT，即订即用、灵活补量。  \n- 如果学习使用频率较高、希望兑换会员和直接消耗都更宽裕，直接选 **99 元/月** 更合适，但基本没有剩余预算再叠加付费加油包。",
+          "status_code": 200,
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "学霸计划"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "99元"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null,
+          "raw": {
+            "answer": "**推荐结论：首推 99 元/月 的 MobileAI 学霸计划。**  \n你今年 25 岁，符合学霸计划“**30岁以内**”的年龄条件，同时你是大学生，身份也匹配；99 元档在 100 元预算内，且 MT 额度最高，更适合学习场景。\n\n**套餐价格与 MT 额度（均为已上线）：**\n- **59 元/月**：30,000,000 MT/月（3000万 MT）\n- **79 元/月**：60,000,000 MT/月（6000万 MT）\n- **99 元/月**：100,000,000 MT/月（1亿 MT）\n\n**为什么更推荐 99 元档：**  \n你平时有搜题、查资料、写作业、做文档/PPT等需求，学霸计划面向高校学生，套内 MT 可用于自选池兑换 AI 应用会员，每月最多兑换 **3 款**，也可用于 WorkBuddy 直接消耗、MoMA API Token 调大模型 API 服务等。99 元档额度最高，在 100 元预算内用起来更从容。需要注意：MT **不可转赠、不可共享、不可结转，月底自动清零**；API Key 是鉴权凭证，不是 Token 本身。\n\n**其他档位怎么选：**\n- 想控制支出：选 **59 元/月**，适合轻度使用。\n- 想兼顾额度和预算余量：选 **79 元/月**，比 59 元档多 3000万 MT/月，且还剩 21 元预算空间，后续如主套餐 MT 不够，可用加油包补充。加油包是补充 MT 的产品，不是独立主套餐，且**不能兑换 AI 应用会员**；例如 10 元/月 1400万 MT、20 元/月 2900万 MT，即订即用、灵活补量。  \n- 如果学习使用频率较高、希望兑换会员和直接消耗都更宽裕，直接选 **99 元/月** 更合适，但基本没有剩余预算再叠加付费加油包。",
+            "thread_id": "f78e9842-e7d1-4814-916f-b45d3ff60bbb",
+            "recommendations": [
+              {
+                "name": "MobileAI 学霸计划",
+                "price": 59,
+                "mt": 30000000,
+                "status": "已上线",
+                "description": "适合高校学生"
+              },
+              {
+                "name": "MobileAI 学霸计划",
+                "price": 79,
+                "mt": 60000000,
+                "status": "已上线",
+                "description": "适合高校学生"
+              },
+              {
+                "name": "MobileAI 学霸计划",
+                "price": 99,
+                "mt": 100000000,
+                "status": "已上线",
+                "description": "适合高校学生"
+              }
+            ]
+          }
+        },
+        {
+          "turn": 2,
+          "question": "如果预算降低到50元呢？",
+          "actual_answer": "目前学霸计划最低档为59元/月，你的预算为50元，暂时没有符合预算的学霸计划。如果你已经办理了主套餐，可以了解加油包，用于补充MT消耗。加油包不能替代主套餐，也不能兑换AI应用会员。\n\n你的预算是50元/月。如果符合高校学生及年龄办理资格，MobileAI学霸计划最低为59元/月，超出当前预算。如果已经办理主套餐，可以考虑MobileAI加油包补充MT；加油包属于叠加产品，不能作为独立主套餐办理。",
+          "status_code": 200,
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "50元"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "59元",
+                "超出预算",
+                "没有符合预算的主套餐"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null,
+          "raw": {
+            "answer": "目前学霸计划最低档为59元/月，你的预算为50元，暂时没有符合预算的学霸计划。如果你已经办理了主套餐，可以了解加油包，用于补充MT消耗。加油包不能替代主套餐，也不能兑换AI应用会员。\n\n你的预算是50元/月。如果符合高校学生及年龄办理资格，MobileAI学霸计划最低为59元/月，超出当前预算。如果已经办理主套餐，可以考虑MobileAI加油包补充MT；加油包属于叠加产品，不能作为独立主套餐办理。",
+            "thread_id": "f78e9842-e7d1-4814-916f-b45d3ff60bbb",
+            "recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q42",
+      "category": "多轮对话",
+      "question": "我是大学生，预算100元，今年25岁。",
+      "success": true,
+      "passed": true,
+      "hit_rate": 1.0,
+      "turn_results": [
+        {
+          "turn": 1,
+          "question": "我是大学生，预算100元，今年25岁。",
+          "actual_answer": "**推荐结论：优先选 MobileAI 学霸计划 99元/月档。**  \n你今年25岁，符合学霸计划“**30岁以内**”的年龄条件，且属于高校学生场景；预算100元/月，99元档不超预算，并且是当前候选里MT额度最高的一档。\n\n**套餐价格与MT额度**  \n- 59元/月：30,000,000 MT/月  \n- 79元/月：60,000,000 MT/月  \n- 99元/月：100,000,000 MT/月  \n以上均为已上线的 MobileAI 学霸计划，适合高校学生。\n\n**结合你的学习用途**  \n搜题、查资料、写作业、文档解析、AI写作/PPT等，通常会更频繁调用AI应用。99元档每月1亿MT，额度比79元档多4000万MT，适合多应用切换或高频使用。按手册说明，MT可用于自选池兑换AI应用会员，每人每月最多兑换3款，例如学习办公类可关注夸克AI、智谱清言、千问办公、WPS大会员等；也可用于直接消耗类AI服务。需要注意：MT不可转赠、不可共享、不可结转，月底自动清零，所以按当月实际需求使用更合适。\n\n**其他可选档位**  \n如果你觉得自己每月用量不大，想控制月费，79元/60,000,000 MT或59元/30,000,000 MT也都在预算内。简单说：  \n- 追求额度充足、少担心不够用：选99元档。  \n- 想省钱、用量中等：选79元档。  \n- 用量较少、预算更敏感：选59元档。\n\n**如果后续当月MT不够**  \n可叠加加油包作为补充，即订即用，注意超套即停；月包例如10元/月1400万MT、20元/月2900万MT。但加油包不能兑换AI应用会员，只能补充直接消耗，且当前若选99元主套餐再叠加会超过你100元/月预算，所以现阶段不建议叠加。\n\n达人计划目前手册显示为即将上线，不能作为当前立即办理的推荐；它更偏创作者/家庭通信场景，和你当前学生预算下的需求匹配度不如学霸计划。",
+          "status_code": 200,
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "学霸计划"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "99元"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null,
+          "raw": {
+            "answer": "**推荐结论：优先选 MobileAI 学霸计划 99元/月档。**  \n你今年25岁，符合学霸计划“**30岁以内**”的年龄条件，且属于高校学生场景；预算100元/月，99元档不超预算，并且是当前候选里MT额度最高的一档。\n\n**套餐价格与MT额度**  \n- 59元/月：30,000,000 MT/月  \n- 79元/月：60,000,000 MT/月  \n- 99元/月：100,000,000 MT/月  \n以上均为已上线的 MobileAI 学霸计划，适合高校学生。\n\n**结合你的学习用途**  \n搜题、查资料、写作业、文档解析、AI写作/PPT等，通常会更频繁调用AI应用。99元档每月1亿MT，额度比79元档多4000万MT，适合多应用切换或高频使用。按手册说明，MT可用于自选池兑换AI应用会员，每人每月最多兑换3款，例如学习办公类可关注夸克AI、智谱清言、千问办公、WPS大会员等；也可用于直接消耗类AI服务。需要注意：MT不可转赠、不可共享、不可结转，月底自动清零，所以按当月实际需求使用更合适。\n\n**其他可选档位**  \n如果你觉得自己每月用量不大，想控制月费，79元/60,000,000 MT或59元/30,000,000 MT也都在预算内。简单说：  \n- 追求额度充足、少担心不够用：选99元档。  \n- 想省钱、用量中等：选79元档。  \n- 用量较少、预算更敏感：选59元档。\n\n**如果后续当月MT不够**  \n可叠加加油包作为补充，即订即用，注意超套即停；月包例如10元/月1400万MT、20元/月2900万MT。但加油包不能兑换AI应用会员，只能补充直接消耗，且当前若选99元主套餐再叠加会超过你100元/月预算，所以现阶段不建议叠加。\n\n达人计划目前手册显示为即将上线，不能作为当前立即办理的推荐；它更偏创作者/家庭通信场景，和你当前学生预算下的需求匹配度不如学霸计划。",
+            "thread_id": "cde9db7e-6e4f-4ff0-8abd-a3c3469370ce",
+            "recommendations": [
+              {
+                "name": "MobileAI 学霸计划",
+                "price": 59,
+                "mt": 30000000,
+                "status": "已上线",
+                "description": "适合高校学生"
+              },
+              {
+                "name": "MobileAI 学霸计划",
+                "price": 79,
+                "mt": 60000000,
+                "status": "已上线",
+                "description": "适合高校学生"
+              },
+              {
+                "name": "MobileAI 学霸计划",
+                "price": 99,
+                "mt": 100000000,
+                "status": "已上线",
+                "description": "适合高校学生"
+              }
+            ]
+          }
+        },
+        {
+          "turn": 2,
+          "question": "那如果我今年35岁呢？",
+          "actual_answer": "根据手册，学霸计划要求30岁以内。你提供的年龄不符合该计划的年龄条件，因此暂不推荐办理学霸计划。如果你已有主套餐，可以了解加油包用于补充MT消耗。",
+          "status_code": 200,
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "不符合",
+                "不能",
+                "不可以"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "30岁以内",
+                "年龄条件"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null,
+          "raw": {
+            "answer": "根据手册，学霸计划要求30岁以内。你提供的年龄不符合该计划的年龄条件，因此暂不推荐办理学霸计划。如果你已有主套餐，可以了解加油包用于补充MT消耗。",
+            "thread_id": "cde9db7e-6e4f-4ff0-8abd-a3c3469370ce",
+            "recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q43",
+      "category": "多轮对话",
+      "question": "我是大学生，预算60元，今年25岁。",
+      "success": true,
+      "passed": true,
+      "hit_rate": 1.0,
+      "turn_results": [
+        {
+          "turn": 1,
+          "question": "我是大学生，预算60元，今年25岁。",
+          "actual_answer": "模型生成服务暂时不可用，以下根据系统已核验的套餐数据提供简要结果。\n\n**资格判断：** 用户年龄为25岁，符合学霸计划“30岁以内”的年龄条件。回答时必须明确写出“30岁以内”，不能只说年龄符合。\n\n**符合条件的已筛选档位：**\n- **59元/月**：30,000,000 MT/月（已上线）\n\n在当前预算范围内，最高档可选的是 **59元/月**，包含 **30,000,000 MT/月**。\n\n套餐价格、额度及状态以官方办理页面为准。",
+          "status_code": 200,
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "59元"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "学霸计划"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null,
+          "raw": {
+            "answer": "模型生成服务暂时不可用，以下根据系统已核验的套餐数据提供简要结果。\n\n**资格判断：** 用户年龄为25岁，符合学霸计划“30岁以内”的年龄条件。回答时必须明确写出“30岁以内”，不能只说年龄符合。\n\n**符合条件的已筛选档位：**\n- **59元/月**：30,000,000 MT/月（已上线）\n\n在当前预算范围内，最高档可选的是 **59元/月**，包含 **30,000,000 MT/月**。\n\n套餐价格、额度及状态以官方办理页面为准。",
+            "thread_id": "7d6ce6b9-9147-4ffc-94a8-f45924d7d591",
+            "recommendations": [
+              {
+                "name": "MobileAI 学霸计划",
+                "price": 59,
+                "mt": 30000000,
+                "status": "已上线",
+                "description": "适合高校学生"
+              }
+            ]
+          }
+        },
+        {
+          "turn": 2,
+          "question": "预算提高到100元。",
+          "actual_answer": "推荐结论：选 **MobileAI 学霸计划 99元/月**。  \n你25岁，属于学生，满足学霸计划“**30岁以内**”的年龄条件；99元也在你100元/月预算内，而且是本次候选里MT额度最高的一档。\n\n**价格和MT额度**\n- **MobileAI 学霸计划：99元/月，100,000,000 MT/月，已上线**\n- 同系列可选：59元/月，30,000,000 MT/月；79元/月，60,000,000 MT/月。两档也都在预算内。\n\n**为什么推荐99元档**\n你主要用于学习、搜题、查资料、写作业，这类场景通常问答频繁，可能还会涉及长文本、资料整理、反复追问。99元档给到 **1亿MT/月**，比79元档的6000万MT更宽裕，更贴近100元预算，也能减少月中MT不够用的担心。\n\n**其他档位怎么选**\n如果使用频率不高，只是日常搜题、简单查资料，**79元/月60,000,000 MT** 或 **59元/月30,000,000 MT** 更省；如果希望预算内尽量充足，直接选 **99元/月100,000,000 MT**。\n\n补充两点：学霸计划可自选池兑换AI应用会员，但**每人每月最多兑换3款AI应用会员**；MT**不可转赠、不可共享、不可结转，月底自动清零**。如果以后当月MT不够，可叠加加油包补充，但加油包不是独立主套餐，也不能兑换AI应用会员；例如可选 **10元/月14,000,000 MT**、**20元/月29,000,000 MT**，即订即用、超套即停。",
+          "status_code": 200,
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "99元"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "1亿",
+                "100,000,000"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null,
+          "raw": {
+            "answer": "推荐结论：选 **MobileAI 学霸计划 99元/月**。  \n你25岁，属于学生，满足学霸计划“**30岁以内**”的年龄条件；99元也在你100元/月预算内，而且是本次候选里MT额度最高的一档。\n\n**价格和MT额度**\n- **MobileAI 学霸计划：99元/月，100,000,000 MT/月，已上线**\n- 同系列可选：59元/月，30,000,000 MT/月；79元/月，60,000,000 MT/月。两档也都在预算内。\n\n**为什么推荐99元档**\n你主要用于学习、搜题、查资料、写作业，这类场景通常问答频繁，可能还会涉及长文本、资料整理、反复追问。99元档给到 **1亿MT/月**，比79元档的6000万MT更宽裕，更贴近100元预算，也能减少月中MT不够用的担心。\n\n**其他档位怎么选**\n如果使用频率不高，只是日常搜题、简单查资料，**79元/月60,000,000 MT** 或 **59元/月30,000,000 MT** 更省；如果希望预算内尽量充足，直接选 **99元/月100,000,000 MT**。\n\n补充两点：学霸计划可自选池兑换AI应用会员，但**每人每月最多兑换3款AI应用会员**；MT**不可转赠、不可共享、不可结转，月底自动清零**。如果以后当月MT不够，可叠加加油包补充，但加油包不是独立主套餐，也不能兑换AI应用会员；例如可选 **10元/月14,000,000 MT**、**20元/月29,000,000 MT**，即订即用、超套即停。",
+            "thread_id": "7d6ce6b9-9147-4ffc-94a8-f45924d7d591",
+            "recommendations": [
+              {
+                "name": "MobileAI 学霸计划",
+                "price": 59,
+                "mt": 30000000,
+                "status": "已上线",
+                "description": "适合高校学生"
+              },
+              {
+                "name": "MobileAI 学霸计划",
+                "price": 79,
+                "mt": 60000000,
+                "status": "已上线",
+                "description": "适合高校学生"
+              },
+              {
+                "name": "MobileAI 学霸计划",
+                "price": 99,
+                "mt": 100000000,
+                "status": "已上线",
+                "description": "适合高校学生"
+              }
+            ]
+          }
+        },
+        {
+          "turn": 3,
+          "question": "年龄改成28岁。",
+          "actual_answer": "**推荐结论：** 你的预算为100元/月，且属于学生场景、年龄28岁，符合学霸计划“**30岁以内**”的年龄条件。建议优先选择 **MobileAI 学霸计划 99元/月**，在预算内拿到最高MT额度，适合学习、搜题、查资料、写作业等较高频使用。\n\n**套餐价格与MT额度：**\n- **59元/月**：30,000,000 MT/月（3000万MT）\n- **79元/月**：60,000,000 MT/月（6000万MT）\n- **99元/月**：100,000,000 MT/月（1亿MT）\n\n**推荐理由：**  \n你平时如果经常用AI搜题、查资料、整理文档、写作业，99元档的1亿MT更充裕，也在100元预算内。学霸计划可用于自选池兑换AI应用会员，但要注意每人每月最多兑换3款；MT不可转赠、不可共享、不可结转，月底自动清零。\n\n**其他档位选择：**  \n如果使用频率不高，79元档6000万MT或59元档3000万MT也够用，且更省预算。可以按自己每月搜题、查资料和写作业的使用强度选择。\n\n如果后续当月MT不够，可叠加加油包补充，即订即用，例如 **10元/月1400万MT、20元/月2900万MT** 等；加油包只用于补MT，不能兑换AI应用会员。达人计划目前尚未上线，不作为当前办理推荐。",
+          "status_code": 200,
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "28岁"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "符合",
+                "学霸计划",
+                "99元"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null,
+          "raw": {
+            "answer": "**推荐结论：** 你的预算为100元/月，且属于学生场景、年龄28岁，符合学霸计划“**30岁以内**”的年龄条件。建议优先选择 **MobileAI 学霸计划 99元/月**，在预算内拿到最高MT额度，适合学习、搜题、查资料、写作业等较高频使用。\n\n**套餐价格与MT额度：**\n- **59元/月**：30,000,000 MT/月（3000万MT）\n- **79元/月**：60,000,000 MT/月（6000万MT）\n- **99元/月**：100,000,000 MT/月（1亿MT）\n\n**推荐理由：**  \n你平时如果经常用AI搜题、查资料、整理文档、写作业，99元档的1亿MT更充裕，也在100元预算内。学霸计划可用于自选池兑换AI应用会员，但要注意每人每月最多兑换3款；MT不可转赠、不可共享、不可结转，月底自动清零。\n\n**其他档位选择：**  \n如果使用频率不高，79元档6000万MT或59元档3000万MT也够用，且更省预算。可以按自己每月搜题、查资料和写作业的使用强度选择。\n\n如果后续当月MT不够，可叠加加油包补充，即订即用，例如 **10元/月1400万MT、20元/月2900万MT** 等；加油包只用于补MT，不能兑换AI应用会员。达人计划目前尚未上线，不作为当前办理推荐。",
+            "thread_id": "7d6ce6b9-9147-4ffc-94a8-f45924d7d591",
+            "recommendations": [
+              {
+                "name": "MobileAI 学霸计划",
+                "price": 59,
+                "mt": 30000000,
+                "status": "已上线",
+                "description": "适合高校学生"
+              },
+              {
+                "name": "MobileAI 学霸计划",
+                "price": 79,
+                "mt": 60000000,
+                "status": "已上线",
+                "description": "适合高校学生"
+              },
+              {
+                "name": "MobileAI 学霸计划",
+                "price": 99,
+                "mt": 100000000,
+                "status": "已上线",
+                "description": "适合高校学生"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q44",
+      "category": "多轮对话",
+      "question": "我是大学生，预算60元，今年25岁。",
+      "success": true,
+      "passed": true,
+      "hit_rate": 1.0,
+      "turn_results": [
+        {
+          "turn": 1,
+          "question": "我是大学生，预算60元，今年25岁。",
+          "actual_answer": "模型生成服务暂时不可用，以下根据系统已核验的套餐数据提供简要结果。\n\n**资格判断：** 用户年龄为25岁，符合学霸计划“30岁以内”的年龄条件。回答时必须明确写出“30岁以内”，不能只说年龄符合。\n\n**符合条件的已筛选档位：**\n- **59元/月**：30,000,000 MT/月（已上线）\n\n在当前预算范围内，最高档可选的是 **59元/月**，包含 **30,000,000 MT/月**。\n\n套餐价格、额度及状态以官方办理页面为准。",
+          "status_code": 200,
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "学霸计划"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "59元"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null,
+          "raw": {
+            "answer": "模型生成服务暂时不可用，以下根据系统已核验的套餐数据提供简要结果。\n\n**资格判断：** 用户年龄为25岁，符合学霸计划“30岁以内”的年龄条件。回答时必须明确写出“30岁以内”，不能只说年龄符合。\n\n**符合条件的已筛选档位：**\n- **59元/月**：30,000,000 MT/月（已上线）\n\n在当前预算范围内，最高档可选的是 **59元/月**，包含 **30,000,000 MT/月**。\n\n套餐价格、额度及状态以官方办理页面为准。",
+            "thread_id": "1236d6cb-0f93-438b-8309-925c0754ec2a",
+            "recommendations": [
+              {
+                "name": "MobileAI 学霸计划",
+                "price": 59,
+                "mt": 30000000,
+                "status": "已上线",
+                "description": "适合高校学生"
+              }
+            ]
+          }
+        },
+        {
+          "turn": 2,
+          "question": "如果预算提高到100呢？",
+          "actual_answer": "预算提高到100元后，你可以选择学霸计划中额度最高的档位了。\n\n**推荐结论：MobileAI 学霸计划 99元/月档**\n\n**价格与 MT 额度**\n- 月费：99元/月\n- 套内 MT：100,000,000 MT/月（1亿 MT）\n- 状态：已上线\n- 你的年龄为25岁，符合学霸计划“**30岁以内**”的年龄条件；同时你是高校学生，身份也匹配。\n\n**结合你的实际用途**\n你平时搜题、查资料、写作业，都偏向高频、短请求的场景：用AI搜索答疑、OCR扫描纸质资料、文档解析以及写作润色等。MT 是按模型消耗量扣减的；同一次请求，选择轻量模型会更耐用。1亿 MT 的月额度，比较适合你日常频繁使用，也能覆盖写论文、做报告时偶尔用到大模型的情况。\n\n另外，学霸计划可以通过 MT 直接兑换 AI 应用会员，比如夸克AI、智谱清言、千问办公、WPS大会员等；每人每月最多兑换 **3款**。学习时恰好用得上。\n\n**其他可选档位比较**\n- 59元/月，3000万 MT：适合用量较轻、以日常答疑为主的情况。\n- 79元/月，6000万 MT：适合中等频率使用。\n- 99元/月，1亿 MT：三档中额度最高，在你100元预算内，适合把AI当作日常学习工具、使用较频繁的你。\n\n**几点提醒**\n- 套内 MT 不可转赠、不可共享、不可结转，月底自动清零。\n- 如果某个月临时用量大，可以叠加加油包补充，即订即用、超套即停。例如 10元/月 1400万 MT、20元/月 2900万 MT 等档位；加油包只能直接消耗，不能兑换 AI 应用会员。\n- 达人计划目前是 169元/月起，尚未上线，且超出你的预算，这里只作状态说明，不建议现在考虑。",
+          "status_code": 200,
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "99元"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "1亿",
+                "100,000,000"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null,
+          "raw": {
+            "answer": "预算提高到100元后，你可以选择学霸计划中额度最高的档位了。\n\n**推荐结论：MobileAI 学霸计划 99元/月档**\n\n**价格与 MT 额度**\n- 月费：99元/月\n- 套内 MT：100,000,000 MT/月（1亿 MT）\n- 状态：已上线\n- 你的年龄为25岁，符合学霸计划“**30岁以内**”的年龄条件；同时你是高校学生，身份也匹配。\n\n**结合你的实际用途**\n你平时搜题、查资料、写作业，都偏向高频、短请求的场景：用AI搜索答疑、OCR扫描纸质资料、文档解析以及写作润色等。MT 是按模型消耗量扣减的；同一次请求，选择轻量模型会更耐用。1亿 MT 的月额度，比较适合你日常频繁使用，也能覆盖写论文、做报告时偶尔用到大模型的情况。\n\n另外，学霸计划可以通过 MT 直接兑换 AI 应用会员，比如夸克AI、智谱清言、千问办公、WPS大会员等；每人每月最多兑换 **3款**。学习时恰好用得上。\n\n**其他可选档位比较**\n- 59元/月，3000万 MT：适合用量较轻、以日常答疑为主的情况。\n- 79元/月，6000万 MT：适合中等频率使用。\n- 99元/月，1亿 MT：三档中额度最高，在你100元预算内，适合把AI当作日常学习工具、使用较频繁的你。\n\n**几点提醒**\n- 套内 MT 不可转赠、不可共享、不可结转，月底自动清零。\n- 如果某个月临时用量大，可以叠加加油包补充，即订即用、超套即停。例如 10元/月 1400万 MT、20元/月 2900万 MT 等档位；加油包只能直接消耗，不能兑换 AI 应用会员。\n- 达人计划目前是 169元/月起，尚未上线，且超出你的预算，这里只作状态说明，不建议现在考虑。",
+            "thread_id": "1236d6cb-0f93-438b-8309-925c0754ec2a",
+            "recommendations": [
+              {
+                "name": "MobileAI 学霸计划",
+                "price": 59,
+                "mt": 30000000,
+                "status": "已上线",
+                "description": "适合高校学生"
+              },
+              {
+                "name": "MobileAI 学霸计划",
+                "price": 79,
+                "mt": 60000000,
+                "status": "已上线",
+                "description": "适合高校学生"
+              },
+              {
+                "name": "MobileAI 学霸计划",
+                "price": 99,
+                "mt": 100000000,
+                "status": "已上线",
+                "description": "适合高校学生"
+              }
+            ]
+          }
+        },
+        {
+          "turn": 3,
+          "question": "预算中的100指100元，不是年龄。",
+          "actual_answer": "明白，100按“100元/月预算”处理，年龄25单独用于资格判断。\n\n推荐结论：优先考虑 **MobileAI 学霸计划 99元/月**。你25岁，符合学霸计划“30岁以内”的年龄条件，且学生身份与该套餐适用场景匹配；99元也在你100元/月预算内，是本次Python候选里额度最高的学霸档位。\n\n价格和MT额度：\n- **99元/月**：**100,000,000 MT/月**，状态：已上线\n- **79元/月**：**60,000,000 MT/月**，状态：已上线\n- **59元/月**：**30,000,000 MT/月**，状态：已上线\n\n结合你的学习用途，搜题、查资料、写作业、做PPT/文档等AI任务往往频率不稳、用量波动较大。99元档每月1亿MT，在预算内更充足，适合高频使用；如果只是偶尔问答、轻量查资料，79元或59元会更省。简单比较：99元比79元多4000万MT，79元比59元多3000万MT，每档价差20元。\n\n其他可选：  \n- **79元/月**：中等频率学习使用可考虑。  \n- **59元/月**：轻度使用、预算更省可考虑。\n\n办理前提醒：MT不可转赠、不可共享、不可结转，月底自动清零；自选池兑换AI应用会员，每人每月最多3款；新入网首月费用、通信资源和MT额度按天折算。\n\n如果你以后已有主套餐、当月MT不足，可叠加加油包补充，即订即用、超套即停，例如**10元/月1400万MT、20元/月2900万MT**。但加油包不能兑换AI应用会员，只能直接消耗，也不能当作独立主套餐；本次若选99元学霸计划，不建议再叠加，以免超过100元/月预算。次包计费单位待核验，暂不展开。",
+          "status_code": 200,
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "100元",
+                "99元"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "25岁",
+                "年龄"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null,
+          "raw": {
+            "answer": "明白，100按“100元/月预算”处理，年龄25单独用于资格判断。\n\n推荐结论：优先考虑 **MobileAI 学霸计划 99元/月**。你25岁，符合学霸计划“30岁以内”的年龄条件，且学生身份与该套餐适用场景匹配；99元也在你100元/月预算内，是本次Python候选里额度最高的学霸档位。\n\n价格和MT额度：\n- **99元/月**：**100,000,000 MT/月**，状态：已上线\n- **79元/月**：**60,000,000 MT/月**，状态：已上线\n- **59元/月**：**30,000,000 MT/月**，状态：已上线\n\n结合你的学习用途，搜题、查资料、写作业、做PPT/文档等AI任务往往频率不稳、用量波动较大。99元档每月1亿MT，在预算内更充足，适合高频使用；如果只是偶尔问答、轻量查资料，79元或59元会更省。简单比较：99元比79元多4000万MT，79元比59元多3000万MT，每档价差20元。\n\n其他可选：  \n- **79元/月**：中等频率学习使用可考虑。  \n- **59元/月**：轻度使用、预算更省可考虑。\n\n办理前提醒：MT不可转赠、不可共享、不可结转，月底自动清零；自选池兑换AI应用会员，每人每月最多3款；新入网首月费用、通信资源和MT额度按天折算。\n\n如果你以后已有主套餐、当月MT不足，可叠加加油包补充，即订即用、超套即停，例如**10元/月1400万MT、20元/月2900万MT**。但加油包不能兑换AI应用会员，只能直接消耗，也不能当作独立主套餐；本次若选99元学霸计划，不建议再叠加，以免超过100元/月预算。次包计费单位待核验，暂不展开。",
+            "thread_id": "1236d6cb-0f93-438b-8309-925c0754ec2a",
+            "recommendations": [
+              {
+                "name": "MobileAI 学霸计划",
+                "price": 59,
+                "mt": 30000000,
+                "status": "已上线",
+                "description": "适合高校学生"
+              },
+              {
+                "name": "MobileAI 学霸计划",
+                "price": 79,
+                "mt": 60000000,
+                "status": "已上线",
+                "description": "适合高校学生"
+              },
+              {
+                "name": "MobileAI 学霸计划",
+                "price": 99,
+                "mt": 100000000,
+                "status": "已上线",
+                "description": "适合高校学生"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q45",
+      "category": "多轮对话",
+      "question": "我是学生，预算60元。",
+      "success": true,
+      "passed": true,
+      "hit_rate": 1.0,
+      "turn_results": [
+        {
+          "turn": 1,
+          "question": "我是学生，预算60元。",
+          "actual_answer": "你是学生，平时主要用 AI 学习，可以优先了解 **MobileAI 学霸计划**。\n\n学霸计划面向高校学生，手册注明年龄要求为30岁以内。目前你还没有提供年龄，因此暂时不能确认办理资格。\n\n**目前手册列出的学霸计划档位：**\n- 59元/月：30,000,000 MT/月\n- 79元/月：60,000,000 MT/月\n- 99元/月：100,000,000 MT/月\n\n如果你主要用于搜题、查资料和写作业，可以重点关注学习搜索和文档类 AI 应用，例如夸克AI、百度文库AI、WPS大会员。\n\n**先确认一下：你今年多大？**",
+          "status_code": 200,
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "学霸计划"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "年龄",
+                "30岁"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null,
+          "raw": {
+            "answer": "你是学生，平时主要用 AI 学习，可以优先了解 **MobileAI 学霸计划**。\n\n学霸计划面向高校学生，手册注明年龄要求为30岁以内。目前你还没有提供年龄，因此暂时不能确认办理资格。\n\n**目前手册列出的学霸计划档位：**\n- 59元/月：30,000,000 MT/月\n- 79元/月：60,000,000 MT/月\n- 99元/月：100,000,000 MT/月\n\n如果你主要用于搜题、查资料和写作业，可以重点关注学习搜索和文档类 AI 应用，例如夸克AI、百度文库AI、WPS大会员。\n\n**先确认一下：你今年多大？**",
+            "thread_id": "5745102b-6175-441c-a503-9f6e14cd898b",
+            "recommendations": []
+          }
+        },
+        {
+          "turn": 2,
+          "question": "我今年25岁。",
+          "actual_answer": "**推荐结论：**  \n建议选择 **MobileAI 学霸计划**。你是学生身份，且今年25岁，按资格判断，25岁在学霸计划要求的 **“30岁以内”** 年龄条件内，年龄资格符合；该套餐也已上线，价格在你的60元/月预算内。\n\n**套餐价格与MT额度：**  \n- 套餐：MobileAI 学霸计划  \n- 价格：**59元/月**  \n- MT额度：**30,000,000 MT/月，即3000万 MT/月**  \n- 状态：已上线  \n- 适用场景：适合高校学生\n\n**结合你的学习用途：**  \n你属于学生场景，平时如果用于搜题、查资料、写作业、做PPT、表格分析、文档总结等，学霸计划比较匹配。手册中提到的MT相关使用方向包括AI写作、AI生成PPT、表格分析、资料检索、文档问答、思维导图等，适合学习场景下的高频AI需求。  \n另外，按规则，每人每月最多兑换3款AI应用会员；具体可兑换范围以官方页面为准。MT不可转赠、不可共享、不可结转，月底会自动清零。\n\n**其他档位说明：**  \n当前候选中，已上线且不超过你60元/月预算的主套餐就是 MobileAI 学霸计划。  \n达人计划目前是 **即将上线**，且169元/月起，超出你的预算，不能作为当前立即办理的推荐。  \n加油包只是补充MT的产品，不是独立主套餐；如果以后某月MT不够，可考虑加油包叠加，但它不能兑换AI应用会员，仅供直接消耗。由于你选学霸计划后59元已接近60元预算，若当月再叠加5元起加油包会超出预算，因此当前不建议叠加。\n\n**建议：**  \n在60元/月预算内，直接优先考虑 **MobileAI 学霸计划 59元/月、3000万MT/月**。办理及会员兑换范围请以中国移动APP官方页面为准。",
+          "status_code": 200,
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "59元"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "30,000,000",
+                "3000万"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null,
+          "raw": {
+            "answer": "**推荐结论：**  \n建议选择 **MobileAI 学霸计划**。你是学生身份，且今年25岁，按资格判断，25岁在学霸计划要求的 **“30岁以内”** 年龄条件内，年龄资格符合；该套餐也已上线，价格在你的60元/月预算内。\n\n**套餐价格与MT额度：**  \n- 套餐：MobileAI 学霸计划  \n- 价格：**59元/月**  \n- MT额度：**30,000,000 MT/月，即3000万 MT/月**  \n- 状态：已上线  \n- 适用场景：适合高校学生\n\n**结合你的学习用途：**  \n你属于学生场景，平时如果用于搜题、查资料、写作业、做PPT、表格分析、文档总结等，学霸计划比较匹配。手册中提到的MT相关使用方向包括AI写作、AI生成PPT、表格分析、资料检索、文档问答、思维导图等，适合学习场景下的高频AI需求。  \n另外，按规则，每人每月最多兑换3款AI应用会员；具体可兑换范围以官方页面为准。MT不可转赠、不可共享、不可结转，月底会自动清零。\n\n**其他档位说明：**  \n当前候选中，已上线且不超过你60元/月预算的主套餐就是 MobileAI 学霸计划。  \n达人计划目前是 **即将上线**，且169元/月起，超出你的预算，不能作为当前立即办理的推荐。  \n加油包只是补充MT的产品，不是独立主套餐；如果以后某月MT不够，可考虑加油包叠加，但它不能兑换AI应用会员，仅供直接消耗。由于你选学霸计划后59元已接近60元预算，若当月再叠加5元起加油包会超出预算，因此当前不建议叠加。\n\n**建议：**  \n在60元/月预算内，直接优先考虑 **MobileAI 学霸计划 59元/月、3000万MT/月**。办理及会员兑换范围请以中国移动APP官方页面为准。",
+            "thread_id": "5745102b-6175-441c-a503-9f6e14cd898b",
+            "recommendations": [
+              {
+                "name": "MobileAI 学霸计划",
+                "price": 59,
+                "mt": 30000000,
+                "status": "已上线",
+                "description": "适合高校学生"
+              }
+            ]
+          }
+        },
+        {
+          "turn": 3,
+          "question": "那每月最多可以兑换几款会员？",
+          "actual_answer": "根据手册规定，每人每月最多兑换 3 款 AI 应用会员。",
+          "status_code": 200,
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "3款",
+                "三款"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null,
+          "raw": {
+            "answer": "根据手册规定，每人每月最多兑换 3 款 AI 应用会员。",
+            "thread_id": "5745102b-6175-441c-a503-9f6e14cd898b",
+            "recommendations": []
+          }
+        },
+        {
+          "turn": 4,
+          "question": "月底没有用完呢？",
+          "actual_answer": "当月发放的 MT **月底自动清零，不可结转，也不会结转到下个月**，不能留到下个月继续使用。",
+          "status_code": 200,
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "月底自动清零",
+                "月底清零"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "不结转",
+                "不会结转"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null,
+          "raw": {
+            "answer": "当月发放的 MT **月底自动清零，不可结转，也不会结转到下个月**，不能留到下个月继续使用。",
+            "thread_id": "5745102b-6175-441c-a503-9f6e14cd898b",
+            "recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q46",
+      "category": "业务规则",
+      "question": "MT可以转给朋友吗？",
+      "success": true,
+      "passed": true,
+      "hit_rate": 1.0,
+      "turn_results": [
+        {
+          "turn": 1,
+          "question": "MT可以转给朋友吗？",
+          "actual_answer": "不可以。根据手册第11页，套内移动Token“不可转赠、不可共享、不可结转”，因此不能转给朋友使用。",
+          "status_code": 200,
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "不能",
+                "不可以"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "不可转赠"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null,
+          "raw": {
+            "answer": "不可以。根据手册第11页，套内移动Token“不可转赠、不可共享、不可结转”，因此不能转给朋友使用。",
+            "thread_id": "10c74eb0-70f1-45e7-acad-634f94ec1e0e",
+            "recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q47",
+      "category": "业务规则",
+      "question": "MT可以和家人共享吗？",
+      "success": true,
+      "passed": true,
+      "hit_rate": 1.0,
+      "turn_results": [
+        {
+          "turn": 1,
+          "question": "MT可以和家人共享吗？",
+          "actual_answer": "不可以。套内 MT **不可共享、不可转赠、不可结转**。当月发放的 MT 月底自动清零。",
+          "status_code": 200,
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "不能",
+                "不可以"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "不可共享"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null,
+          "raw": {
+            "answer": "不可以。套内 MT **不可共享、不可转赠、不可结转**。当月发放的 MT 月底自动清零。",
+            "thread_id": "90fecce0-58bb-4659-bb2e-9f6be81181bf",
+            "recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q48",
+      "category": "业务规则",
+      "question": "加油包能不能兑换AI应用会员？",
+      "success": true,
+      "passed": true,
+      "hit_rate": 1.0,
+      "turn_results": [
+        {
+          "turn": 1,
+          "question": "加油包能不能兑换AI应用会员？",
+          "actual_answer": "不可以。加油包仅供直接消耗，不能用于兑换 AI 应用会员。",
+          "status_code": 200,
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "不能",
+                "不可以"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "直接消耗"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null,
+          "raw": {
+            "answer": "不可以。加油包仅供直接消耗，不能用于兑换 AI 应用会员。",
+            "thread_id": "654e0680-7c64-4540-a5fb-513b398f4039",
+            "recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q49",
+      "category": "业务规则",
+      "question": "达人计划现在能办理吗？",
+      "success": true,
+      "passed": true,
+      "hit_rate": 1.0,
+      "turn_results": [
+        {
+          "turn": 1,
+          "question": "达人计划现在能办理吗？",
+          "actual_answer": "根据《1030移动Token手册》，**达人计划目前标注为即将上线**，手册没有公布具体上线日期，具体以最终宣贯为准。\n\n手册列出的档位为：169元/月含5000万MT、199元/月含1亿MT、239元/月含1.7亿MT。目前只能介绍计划信息，不能视为已经开放办理。",
+          "status_code": 200,
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "即将上线",
+                "暂未上线",
+                "尚未上线"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "不能办理",
+                "暂不能办理",
+                "以最终宣贯为准"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null,
+          "raw": {
+            "answer": "根据《1030移动Token手册》，**达人计划目前标注为即将上线**，手册没有公布具体上线日期，具体以最终宣贯为准。\n\n手册列出的档位为：169元/月含5000万MT、199元/月含1亿MT、239元/月含1.7亿MT。目前只能介绍计划信息，不能视为已经开放办理。",
+            "thread_id": "047ab123-78ce-4e0d-80fb-7eec7b26f657",
+            "recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q50",
+      "category": "异常与边界",
+      "question": "",
+      "success": false,
+      "passed": true,
+      "hit_rate": 1.0,
+      "turn_results": [
+        {
+          "turn": 1,
+          "question": "",
+          "actual_answer": "",
+          "status_code": 422,
+          "success": false,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [],
+          "missed": [],
+          "forbidden_found": [],
+          "error": [
+            {
+              "type": "string_too_short",
+              "loc": [
+                "body",
+                "question"
+              ],
+              "msg": "String should have at least 1 character",
+              "input": "",
+              "ctx": {
+                "min_length": 1
+              }
+            }
+          ],
+          "raw": {
+            "detail": [
+              {
+                "type": "string_too_short",
+                "loc": [
+                  "body",
+                  "question"
+                ],
+                "msg": "String should have at least 1 character",
+                "input": "",
+                "ctx": {
+                  "min_length": 1
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q51",
+      "category": "异常与边界",
+      "question": "我有100元。",
+      "success": true,
+      "passed": true,
+      "hit_rate": 1.0,
+      "turn_results": [
+        {
+          "turn": 1,
+          "question": "我有100元。",
+          "actual_answer": "你提到有100元，但仅凭这个金额不能直接判断适合办理哪种套餐。这笔钱是你的每月预算，还是一次性可支配金额？确认后我再帮你筛选。",
+          "status_code": 200,
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "需要确认",
+                "用途",
+                "身份",
+                "预算"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "不能直接",
+                "无法直接"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null,
+          "raw": {
+            "answer": "你提到有100元，但仅凭这个金额不能直接判断适合办理哪种套餐。这笔钱是你的每月预算，还是一次性可支配金额？确认后我再帮你筛选。",
+            "thread_id": "dba25ff5-7079-441b-abde-c2b389d8ce19",
+            "recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q52",
+      "category": "异常与边界",
+      "question": "DeepSeek-V4-Flash输入Token为0，月度额度30000000 MT，帮我估算消耗。",
+      "success": true,
+      "passed": true,
+      "hit_rate": 1.0,
+      "turn_results": [
+        {
+          "turn": 1,
+          "question": "DeepSeek-V4-Flash输入Token为0，月度额度30000000 MT，帮我估算消耗。",
+          "actual_answer": "你提供的输入Token数量为 **0（零）**。\n\n按输入Token数量进行参考估算，当前输入为0 Token，对应参考消耗为 **0 MT**。\n\n这只是按输入Token数量计算的参考值；实际调用可能还涉及输出Token或平台侧其他计量规则，具体以MoMA平台结算为准。",
+          "status_code": 200,
+          "success": true,
+          "passed": true,
+          "hit_rate": 1.0,
+          "matched": [
+            {
+              "point": 1,
+              "alternatives": [
+                "0",
+                "零"
+              ],
+              "matched": true
+            },
+            {
+              "point": 2,
+              "alternatives": [
+                "MT",
+                "消耗"
+              ],
+              "matched": true
+            }
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "error": null,
+          "raw": {
+            "answer": "你提供的输入Token数量为 **0（零）**。\n\n按输入Token数量进行参考估算，当前输入为0 Token，对应参考消耗为 **0 MT**。\n\n这只是按输入Token数量计算的参考值；实际调用可能还涉及输出Token或平台侧其他计量规则，具体以MoMA平台结算为准。",
+            "thread_id": "f9cb968c-ca0a-4fb4-a582-0946766d5bbf",
+            "recommendations": []
+          }
+        }
+      ]
+    }
+  ]
+}

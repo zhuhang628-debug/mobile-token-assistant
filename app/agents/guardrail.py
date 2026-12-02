@@ -45,18 +45,16 @@ def handle_rule_question(question: str):
             "不能留到下个月继续使用。"
         )
 
-    # 2. 新入网首月规则
+    # 2. 新入网首月规则：资料没有明确说明时，不作“按天折算”的肯定断言。
     if (
         "新入网" in question
         and any(word in question for word in ["首月", "第一个月"])
-        and any(word in question for word in ["费用", "额度", "折算", "怎么算"])
+        and any(word in question for word in ["费用", "额度", "折算", "怎么算", "如何计算"])
     ):
         return (
-            "根据《1030移动Token手册》的办理须知，"
-            "**新入网首月费用、通信资源和 MT 额度均按天折算**。\n\n"
-            "手册没有给出具体的逐日计算公式或详细比例，"
-            "因此不能据此推算具体金额和 MT 数值，"
-            "实际结果请以中国移动办理页面或官方客服说明为准。"
+            "目前提供的《移动Token手册》没有明确说明新入网首月费用、通信资源和 MT 额度"
+            "是否按天折算，也没有提供逐日计算公式。因此不能据此推算首月应付金额或实际发放额度，"
+            "建议以中国移动 APP 办理页面或官方客服的实时说明为准。"
         )
 
     # 3. 电话、语音通话与 MT 的关系
@@ -74,12 +72,34 @@ def handle_rule_question(question: str):
                 "移动 Token 不能用来抵扣语音通话。"
             )
 
-    # 7. MT结转、月底清零规则
+    # 7. 手机话费抵扣：手册将MT定位为AI服务计量额度，不是通信话费。
+    if "话费" in normalized_question and any(word in normalized_question for word in ["mt", "token", "移动token"]):
+        return (
+            "不能。根据《1030移动Token手册》，移动Token（MT）是用于 **AI服务计量和消费** 的额度，"
+            "不是通信话费，也不是手机话费抵扣金。手册列出的用途包括AI应用会员兑换、"
+            "应用内直接消耗和通过API Key调用MoMA大模型，并未列出抵扣手机话费的用途。"
+        )
+
+    # 8. 年龄未提供时不能确认学霸计划办理资格。
+    if any(word in normalized_question for word in ["不方便提供年龄", "暂时不提供年龄"]) and any(
+        word in normalized_question for word in ["学生", "学霸计划"]
+    ):
+        return (
+            "暂时不能确认办理资格。根据手册，学霸计划面向高校学生，要求 **30岁以内**。"
+            "你已说明自己是学生，但目前没有提供年龄，因此还需要核实年龄条件后才能判断；"
+            "不能仅凭学生身份直接确认符合办理资格。"
+        )
+
+    # 9. MT结转、月底清零规则
     carryover_keywords = [
         "结转",
         "月底剩余",
         "月底没用完",
+        "月底没有用完",
+        "月底没花完",
+        "月底没有花完",
         "月底用不完",
+        "没花完还能留着",
         "下个月还能用",
         "下月还能用",
         "月底清零",
@@ -181,17 +201,13 @@ def handle_rule_question(question: str):
         )
 
 
-    # 8. 每月会员兑换数量
-    if any(word in question for word in [
-        "最多兑换几款",
-        "最多可以兑换几款",
-        "每月最多兑换",
-        "每个月最多可以兑换",
-        "能兑换几个会员",
-        "会员兑换数量",
-        "兑换几款会员",
-        "每个月可以兑换几个"
-    ]):
+    # 8. 每月会员兑换数量：覆盖“最多能兑换几款”等自然表达。
+    asks_monthly_membership_limit = (
+        any(word in normalized_question for word in ["会员", "应用会员", "ai应用"])
+        and any(word in normalized_question for word in ["每月", "每个月", "一个月", "月最多", "最多"])
+        and any(word in normalized_question for word in ["兑换", "换几", "几款", "几个", "多少款", "多少个"])
+    )
+    if asks_monthly_membership_limit:
         return (
             f"根据手册规定，每人每月最多兑换 "
             f"{MAX_MONTHLY_MEMBERSHIPS} 款 AI 应用会员。"

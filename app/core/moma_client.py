@@ -44,10 +44,28 @@ def chat(messages, temperature=0.2):
             f"{response.content.decode('utf-8', errors='replace')}"
         )
 
-    result = response.json()
+    try:
+        result = response.json()
+    except ValueError as exc:
+        body_preview = response.text[:500].replace("\\n", " ")
+        raise RuntimeError(
+            "MoMA接口返回内容不是有效JSON："
+            f"HTTP {response.status_code}，响应内容：{body_preview!r}"
+        ) from exc
 
-    choice = result["choices"][0]
-    message = choice["message"]
+    if not isinstance(result, dict):
+        raise RuntimeError("MoMA接口返回的数据结构不是JSON对象")
+
+    choices = result.get("choices")
+    if not isinstance(choices, list) or not choices:
+        raise RuntimeError(
+            "MoMA接口响应缺少choices字段：" + repr(result)[:500]
+        )
+
+    choice = choices[0]
+    message = choice.get("message") or {}
+    if not isinstance(message, dict):
+        raise RuntimeError("MoMA接口choices[0].message不是对象")
 
     print("生成结束原因：", choice.get("finish_reason"))
     print("Token使用情况：", result.get("usage"))

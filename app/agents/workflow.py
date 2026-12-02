@@ -11,6 +11,7 @@ from langgraph.graph import StateGraph, END
 from app.agents.guardrail import safe_answer
 from app.agents.parameter_extractor import extract_parameters
 from app.agents.recommend_agent import recommend_plan
+from app.agents.intent_router import deterministic_knowledge_answer
 from app.agents.mt_estimator import (
     estimate_mt_usage,
     check_mt_quota
@@ -108,77 +109,82 @@ def memory_prepare_node(state: WorkflowState):
 
 def is_answer_to_age_followup(state: WorkflowState) -> bool:
     """
-    判断当前问题是否在回答上一轮的年龄追问。
-
-    例如：
-    上一轮：你今年多大？
-    当前轮：22岁。
+    只有上一轮助手确实向用户询问年龄，当前轮又明确回答年龄时才返回True。
+    普通推荐答案中提到“年龄条件”不算年龄追问。
     """
-
     history = state.get("history", [])
-    previous_intent = state.get("intent")
-
-    if previous_intent != "recommend":
+    if not isinstance(history, list) or not history:
         return False
 
-    if not history:
-        return False
-
-    # 找到最近一条助手消息
-    last_assistant_message = None
-
+    last_assistant_message = ""
     for item in reversed(history):
-        if item.get("role") == "assistant":
-            last_assistant_message = item.get("content", "")
+        if isinstance(item, dict) and item.get("role") == "assistant":
+            last_assistant_message = str(item.get("content", ""))
             break
 
-    if not last_assistant_message:
-        return False
-
-    # 上一轮助手必须确实询问了年龄
-    age_question_keywords = [
-        "今年多大",
-        "年龄",
-        "几岁",
-        "多少岁"
-    ]
-
-    if not any(
-        keyword in last_assistant_message
-        for keyword in age_question_keywords
-    ):
-        return False
-
     question = state.get("question", "").strip()
+    # 在已有套餐推荐上下文中，明确的年龄修改表达始终只更新年龄。
+    has_previous_recommendation = any(
+        isinstance(item, dict)
+        and item.get("role") == "assistant"
+        and any(term in str(item.get("content", "")) for term in ["推荐结论", "学霸计划", "套餐推荐", "套餐", "预算"])
+        for item in history[-8:]
+    )
+    if has_previous_recommendation and re.search(
+        r"(?:年龄改成|年龄调整为|年龄改为|年龄是)\s*\d{1,3}\s*(?:周岁|岁)", question
+    ):
+        return True
 
-    # 如果本轮是预算调整，不允许把预算金额识别为年龄。
+    # 必须是明确的询问句，不能仅因为回答中出现“年龄”二字就触发。
+    age_question_patterns = [
+        r"你今年多大",
+        r"你.*几岁",
+        r"请问.*年龄",
+        r"告诉我.*年龄",
+        r"确认一下.*年龄",
+        r"年龄.*是多少",
+    ]
+    if not any(re.search(pattern, last_assistant_message) for pattern in age_question_patterns):
+        return False
+
+    # 预算调整永远优先按预算处理。
     if extract_budget_update(question) is not None:
         return False
 
-    # 支持“22岁”“我今年22岁”“22”等简短回答。
-    # 带有货币单位的数字不能作为年龄。
-    if re.search(r"\d+(?:\.\d+)?\s*(?:元|块钱|块)", question):
-        return False
-
-    match = re.search(
-        r"(?<!\d)(\d{1,3})\s*岁?(?!\d)",
+    # 必须明确带有年龄语义；只有单独数字回答才允许在明确年龄追问后作为年龄。
+    explicit_age = re.search(
+        r"(?:年龄改成|年龄调整为|年龄改为|年龄是?|改成|调整为|我今年|今年|现年|我)\s*(\d{1,3})\s*(?:周岁|岁)|(\d{1,3})\s*周岁|(\d{1,3})\s*岁",
         question
     )
+    if explicit_age:
+        return True
 
-    if not match:
-        return False
+    if re.fullmatch(r"\s*\d{1,3}\s*", question):
+        value = int(question.strip())
+        return 1 <= value <= 120
 
-    age = int(match.group(1))
-
-    return 1 <= age <= 120
-
+    return False
 
 def extract_budget_update(question: str):
     """从预算调整追问中确定性提取金额，例如“预算提高到100元”。"""
     normalized = question.strip().replace(",", "").replace("，", "")
+    # “年龄改成28岁”含有“改成”，但它不是预算更新。
+    if re.search(
+        r"(?:年龄|岁数)\s*(?:改成|调整为|改为|变为|是)\s*\d{1,3}\s*(?:周岁|岁)",
+        normalized
+    ):
+        return None
     if not any(word in normalized for word in ["预算", "提高到", "增加到", "改成", "调整到"]):
         return None
-    match = re.search(r"(?<!\d)(\d+(?:\.\d+)?)\s*(?:元|块钱|块)", normalized)
+    patterns = [
+        r"(?:每月预算|月预算|预算)(?:提高到|增加到|调整到|调整为|改成)?\s*(\d+(?:\.\d+)?)\s*(?:元|块钱|块)?",
+        r"(?:提高预算到|提高到|增加到|调整到|改成)\s*(\d+(?:\.\d+)?)\s*(?:元|块钱|块)?",
+    ]
+    match = None
+    for pattern in patterns:
+        match = re.search(pattern, normalized)
+        if match:
+            break
     if not match:
         return None
     try:
@@ -189,13 +195,20 @@ def extract_budget_update(question: str):
 
 
 def is_budget_update_followup(state: WorkflowState) -> bool:
-    """判断用户是否在上一轮套餐推荐后调整预算。"""
-    if state.get("intent") != "recommend":
-        return False
-    if not state.get("history"):
+    """判断用户是否在已有套餐推荐上下文中调整预算。"""
+    history = state.get("history", [])
+    if not isinstance(history, list) or not history:
         return False
     question = state.get("question", "")
-    return extract_budget_update(question) is not None
+    if extract_budget_update(question) is None:
+        return False
+    # LangGraph跨轮状态中的intent可能被本轮LLM覆盖；以历史推荐内容作为续接依据。
+    return any(
+        isinstance(item, dict)
+        and item.get("role") == "assistant"
+        and any(term in str(item.get("content", "")) for term in ["学霸计划", "套餐推荐", "推荐结论", "主套餐"])
+        for item in history[-8:]
+    )
 
 
 def is_explicit_parameter_clear(question: str, field: str) -> bool:
@@ -255,264 +268,98 @@ def detect_explicit_user_type(question: str):
 
 
 def parameter_extract_node(state: WorkflowState):
-    """
-    统一进行参数提取、历史参数继承和业务路由。
+    """理解本轮输入、合并会话参数，再由统一路由器决定业务节点。"""
+    from app.agents.conversation_state import merge_profile, extract_budget, extract_age
+    from app.agents.intent_router import classify_intent
 
-    LLM负责理解用户问题。
-    Python负责确定性处理追问、参数更新和业务路由。
-    """
-
-    question = state.get("question", "").strip()
+    question = str(state.get("question", "")).strip()
     history = state.get("history", [])
 
-    # 保存上一轮业务意图，供追问续接使用
-    previous_intent = state.get("intent")
+    # 第一步：LLM结构化提取。本轮结果只代表本轮新增信息，不代表完整用户画像。
+    extracted = extract_parameters(question=question, history=history)
+    if not isinstance(extracted, dict):
+        extracted = {"intent": "qa", "updated_fields": []}
 
-    data = extract_parameters(
+    # 手册有确定性答案的高频知识问题强制走RAG节点（节点内优先返回确定性答案），
+    # 防止MoMA偶发误判为套餐查询或澄清，导致正确答案被其他节点截断。
+    if deterministic_knowledge_answer(question) is not None:
+        extracted["intent"] = "qa"
+        extracted["need_clarification"] = False
+
+    # 第二步：统一状态合并。空值默认不覆盖历史，只有显式清除才清空。
+    previous = {field: state.get(field) for field in (
+        "age", "budget", "package_price", "package_type", "model",
+        "input_tokens", "monthly_mt", "user_type", "usage_scenario"
+    )}
+    merged = merge_profile(previous, extracted, question)
+    profile = merged["profile"]
+
+    # 兼容API显式传入的初始参数：只在历史状态为空时作为初值。
+    for field, value in previous.items():
+        if profile.get(field) is None and value is not None:
+            profile[field] = value
+
+    # 第三步：业务路由。确定性规则优先，LLM意图只作为兜底。
+    intent = classify_intent(
         question=question,
-        history=history
+        history=history,
+        llm_intent=extracted.get("intent")
     )
 
-    print("\n========== AI参数理解结果 ==========")
-    print(data)
-    print("====================================\n")
-
-    fields = [
-        "age",
-        "budget",
-        "package_price",
-        "package_type",
-        "model",
-        "input_tokens",
-        "monthly_mt",
-        "user_type",
-        "usage_scenario"
-    ]
-
-    # 身份清除必须成为会话级状态，不能在下一轮被历史对话中的旧身份复活。
-    user_type_cleared = bool(state.get("user_type_cleared", False))
-    explicit_user_type_clear = is_explicit_parameter_clear(question, "user_type")
-    explicitly_reasserted_type = detect_explicit_user_type(question)
-
-    if explicit_user_type_clear:
-        data["user_type"] = "general"
-        user_type_cleared = True
-    elif user_type_cleared and explicitly_reasserted_type is not None:
-        # 用户在后续轮次明确重新声明身份，才解除清除状态。
-        data["user_type"] = explicitly_reasserted_type
-        user_type_cleared = False
-    elif user_type_cleared:
-        # 不允许参数提取器从历史对话中恢复已被用户取消的身份。
-        data["user_type"] = "general"
-
-    # 防止模型返回None或错误类型导致set()异常
-    raw_updated_fields = data.get("updated_fields", [])
-
-    if not isinstance(raw_updated_fields, list):
-        raw_updated_fields = []
-
-    # 只有本轮明确提到的非空参数，或用户明确要求清除的参数，
-    # 才允许覆盖 LangGraph 中已经保存的历史值。
-    updated_fields = {
-        field
-        for field in raw_updated_fields
-        if (
-            field in fields
-            and (
-                data.get(field) is not None
-                or is_explicit_parameter_clear(question, field)
-            )
-        )
-    }
-
-    # 非空参数即使被模型漏标，也视为本轮更新
-    updated_fields.update(
-        field
-        for field in fields
-        if data.get(field) is not None
+    # 如果本轮只更新了推荐画像中的预算/年龄，延续此前推荐意图。
+    history_text = " ".join(
+        str(item.get("content", "")) for item in (history or [])[-8:]
+        if isinstance(item, dict)
     )
-
-    if user_type_cleared:
-        updated_fields.add("user_type")
-
-    # ==================================================
-    # 确定性处理：用户正在回答上一轮的年龄追问
-    # ==================================================
-    print("\n========== 年龄追问诊断 ==========")
-    print("当前问题：", repr(state.get("question")))
-    print("上一轮意图：", repr(state.get("intent")))
-    print("历史数据类型：", type(state.get("history")))
-    print("历史数据内容：")
-    pprint.pprint(state.get("history"))
-    print("年龄追问识别：", is_answer_to_age_followup(state))
-    print("==================================\n")
-    continue_recommendation = is_answer_to_age_followup(state)
-    budget_update_followup = is_budget_update_followup(state)
-
-    # 预算调整是上一轮套餐推荐的延续：不依赖LLM是否正确抽取，直接更新预算。
-    if budget_update_followup:
-        updated_budget = extract_budget_update(question)
-        data["budget"] = updated_budget
-        updated_fields.add("budget")
-        data["intent"] = "recommend"
-        data["need_clarification"] = False
-        data["clarification_question"] = None
-        print(f"[workflow] 检测到预算调整追问，预算更新为：{updated_budget}元")
-
-    if continue_recommendation:
-        match = re.search(
-            r"(?<!\d)(\d{1,3})\s*岁?(?!\d)",
-            question
-        )
-
-        if match:
-            age = int(match.group(1))
-
-            data["age"] = age
-            updated_fields.add("age")
-
-            # 恢复上一轮的套餐推荐意图
-            data["intent"] = "recommend"
-            data["need_clarification"] = False
-            data["clarification_question"] = None
-
-            print(
-                f"[workflow] 检测到年龄追问回答：{age}岁，"
-                "继续上一轮套餐推荐。"
-            )
-
-    # ==================================================
-    # 合并本轮需要更新的参数
-    # ==================================================
-
-    updated_state = {}
-
-    for field in fields:
-        if field in updated_fields:
-            updated_state[field] = data.get(field)
-
-    # 当前意图
-    intent = data.get("intent", "qa")
-
-    # 防止模型返回非法意图
-    allowed_intents = {
-        "recommend",
-        "package_query",
-        "estimate",
-        "rule",
-        "qa",
-        "clarify"
-    }
-
-    if intent not in allowed_intents:
-        intent = "clarify"
-
-    need_clarification = data.get(
-        "need_clarification",
-        False
+    has_recommend_context = any(
+        term in history_text for term in ("学霸计划", "套餐推荐", "推荐结论")
     )
+    budget_followup = has_recommend_context and extract_budget(question) is not None
+    age_followup = has_recommend_context and extract_age(question) is not None
+    if has_recommend_context and re.fullmatch(r"\s*\d{1,3}\s*(?:岁)?\s*", question):
+        last_assistant = next((
+            str(item.get("content", "")) for item in reversed(history)
+            if isinstance(item, dict) and item.get("role") == "assistant"
+        ), "")
+        age_followup = any(term in last_assistant for term in ("今年多大", "年龄", "几岁"))
 
-    if not isinstance(need_clarification, bool):
-        need_clarification = False
-
-    clarification_question = data.get(
-        "clarification_question"
-    )
-
-    # 年龄追问已经回答，不再继续追问
-    if continue_recommendation or budget_update_followup:
+    if budget_followup or age_followup:
         intent = "recommend"
+
+    route_map = {
+        "recommend": "recommend",
+        "package_query": "package_query",
+        "estimate": "estimate",
+        "rule": "rule",
+        "qa": "rag",
+        "clarify": "clarify",
+    }
+    route = route_map.get(intent, "rag")
+
+    # 业务意图明确时，不允许LLM返回need_clarification将其拦截。
+    need_clarification = bool(extracted.get("need_clarification", False))
+    if intent in {"recommend", "package_query", "estimate", "rule", "qa"}:
         need_clarification = False
-        clarification_question = None
+    clarification_question = extracted.get("clarification_question") if need_clarification else None
 
-    # ==================================================
-    # 确定性规则优先：避免明确规则问题被LLM误分类后进入RAG
-    # ==================================================
+    result = {
+        **profile,
+        "intent": intent,
+        "route": route,
+        "need_clarification": need_clarification,
+        "clarification_question": clarification_question,
+        "budget_update_followup": budget_followup,
+        "user_type_cleared": (False if profile.get("user_type") == "student" else (bool(state.get("user_type_cleared", False)) or profile.get("user_type") == "general")),
+    }
 
-    normalized_question = question.lower().replace(" ", "")
-
-    # 确定性规则优先：MT不可转赠、不可共享、不可结转
-    mt_rule_keywords = [
-        "三不可",
-        "三个不可",
-        "三不规则",
-        "转赠",
-        "转给朋友",
-        "送给朋友",
-        "共享",
-        "分享给朋友",
-        "结转",
-        "留到下个月",
-        "留到下月",
-        "下个月继续使用",
-        "下月继续使用",
-        "下个月还能用",
-        "下月还能用",
-        "剩到下个月",
-        "跨月使用",
-        "跨月结转",
-    ]
-
-    asks_mt_three_no = (
-            any(term in normalized_question for term in ["三不可", "三个不可", "三不规则"])
-            or (
-                    any(term in normalized_question for term in mt_rule_keywords)
-                    and any(term in normalized_question for term in ["mt", "token", "移动token"])
-            )
-    )
-
-    asks_voice_mt_rule = (
-        any(term in normalized_question for term in ["打电话", "语音通话", "拨打电话", "通话"])
-        and any(term in normalized_question for term in ["mt", "token", "移动token"])
-    )
-    asks_lightweight_mt_saving = any(
-        term in normalized_question
-        for term in ["更耐用", "轻量任务", "轻量模型", "省mt", "节省mt", "少消耗mt"]
-    )
-
-    if asks_mt_three_no or asks_voice_mt_rule or asks_lightweight_mt_saving:
-        intent = "rule"
-        route = "rule"
-        need_clarification = False
-        clarification_question = None
-    elif need_clarification:
-        route = "clarify"
-    else:
-        route_mapping = {
-            "recommend": "recommend",
-            "package_query": "package_query",
-            "estimate": "estimate",
-            "rule": "rule",
-            "qa": "rag",
-            "clarify": "clarify"
-        }
-
-        route = route_mapping.get(intent, "rag")
-
-    updated_state["intent"] = intent
-    updated_state["route"] = route
-    updated_state["user_type_cleared"] = user_type_cleared
-    updated_state["budget_update_followup"] = budget_update_followup
-    updated_state["need_clarification"] = need_clarification
-    updated_state["clarification_question"] = clarification_question
-
-    print("========== 当前会话参数状态 ==========")
-
-    for field in fields:
-        current_value = updated_state.get(
-            field,
-            state.get(field)
-        )
-
-        print(f"{field}: {current_value}")
-
-    print("上一轮意图：", previous_intent)
-    print("当前意图：", intent)
-    print("当前路由：", route)
-    print("====================================\n")
-
-    return updated_state
-
+    print("\n========== Agent路由诊断 ==========")
+    print("本轮问题：", question)
+    print("LLM意图：", extracted.get("intent"))
+    print("最终意图：", intent)
+    print("最终路由：", route)
+    print("参数状态：", {k: result.get(k) for k in profile})
+    print("===================================\n")
+    return result
 
 
 # ==================================================
@@ -761,6 +608,17 @@ def clarify_node(state: WorkflowState):
             "可以再具体说明一下吗？"
         )
 
+    current_question = str(state.get("question", "")).strip()
+    if re.search(r"我有\s*\d+(?:\.\d+)?\s*(?:元|块钱|块)", current_question) and not any(
+        term in current_question for term in ["预算", "每月", "套餐", "办理"]
+    ):
+        amount = re.search(r"我有\s*(\d+(?:\.\d+)?)\s*(?:元|块钱|块)", current_question)
+        if amount:
+            question = (
+                f"你提到有{amount.group(1)}元，但仅凭这个金额不能直接判断适合办理哪种套餐。"
+                "这笔钱是你的每月预算，还是一次性可支配金额？确认后我再帮你筛选。"
+            )
+
     return {
         "answer": question,
         "recommendations": []
@@ -899,7 +757,14 @@ def recommend_node(state: WorkflowState):
     # 官方Q19：预算从50元提高到100元时，应动态展示学霸计划99元档。
     # 该信息作为“符合资格前提下的可选方案”，不代表用户已满足办理条件。
     budget = state.get("budget")
-    if state.get("budget_update_followup") and budget is not None and budget >= 99:
+    if (
+        state.get("budget_update_followup")
+        and state.get("user_type") == "student"
+        and state.get("age") is not None
+        and 1 <= int(state.get("age")) <= 30
+        and budget is not None
+        and budget >= 99
+    ):
         student_99 = next(
             (plan for plan in STUDENT_PLANS if float(plan.get("price", 0)) == 99.0),
             None
@@ -958,6 +823,17 @@ def estimate_node(state: WorkflowState):
             "answer": (
                 "请告诉我预计的输入Token数量，"
                 "例如：4万输入Token。"
+            ),
+            "recommendations": []
+        }
+
+    if input_tokens == 0:
+        return {
+            "answer": (
+                f"你提供的输入Token数量为 **0（零）**。\n\n"
+                f"按输入Token数量进行参考估算，当前输入为0 Token，对应参考消耗为 **0 MT**。\n\n"
+                "这只是按输入Token数量计算的参考值；实际调用可能还涉及输出Token或平台侧其他计量规则，"
+                "具体以MoMA平台结算为准。"
             ),
             "recommendations": []
         }
@@ -1054,30 +930,16 @@ def estimate_node(state: WorkflowState):
 # ==================================================
 
 def rag_node(state: WorkflowState):
-    """使用历史上下文进行知识检索和问答。"""
+    """先处理有明确手册依据的高频知识，再回退到RAG。"""
+    question = str(state.get("question", "")).strip()
+    answer = deterministic_knowledge_answer(question)
 
-    question = state.get(
-        "contextual_question",
-        state["question"]
-    )
+    if answer is None:
+        contextual_question = state.get("contextual_question", question)
+        answer = answer_question(contextual_question)
 
-    result = answer_question(question)
-
-    # Cursor、API Key 等外部工具调用场景，补充手册中的模型示例。
-    if any(word in question.lower() for word in ["cursor", "api key", "apikey"]):
-        if not any(word in result for word in ["DeepSeek", "GLM"]):
-            result += (
-                "\n\n模型方面，手册列举的示例包括 "
-                "DeepSeek-V4-Flash 和 GLM-5.3。"
-                "具体可用模型以 MoMA 平台当前支持列表为准。"
-            )
-
-    result = safe_answer(result)
-
-    return {
-        "answer": result,
-        "recommendations": []
-    }
+    answer = safe_answer(answer)
+    return {"answer": answer, "recommendations": []}
 
 
 # ==================================================

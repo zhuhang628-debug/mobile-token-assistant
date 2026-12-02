@@ -1,4 +1,4 @@
-
+import re
 """
 移动 Token 智能导购推荐 Agent
 
@@ -65,7 +65,10 @@ def identify_user_scenario(
         return "creator"
     if any(w in text for w in ["开发者", "程序员", "我是开发", "我是程序员", "api key", "调用大模型", "代码开发"]):
         return "developer"
-    if any(w in text for w in ["我是学生", "我是大学生", "高校学生", "在校生", "大学生", "学生身份"]):
+    if any(w in text for w in ["我是学生", "我是大学生", "高校学生", "在校生", "大学生", "学生身份", "大一学生", "大二学生", "大三学生", "大四学生", "本科生", "研究生"]):
+        return "student"
+    # 询问学霸计划办理资格时，进入学生计划资格规则分支；不据此认定用户本人是学生。
+    if "学霸计划" in text and any(w in text for w in ["能办理", "可以办理", "符合条件", "资格", "能不能办", "可以办吗", "能办吗"]):
         return "student"
     return "general"
 
@@ -205,6 +208,24 @@ def recommend_plan(
 
     top_up_information = format_top_up_packages()
 
+    # 只提供年龄并询问学霸计划时，只能判断年龄条件，不能擅自推断学生身份。
+    # 手册要求高校学生且30岁以内；因此给出条件式结论。
+    normalized_question = re.sub(r"\s+", "", str(question or ""))
+    if (
+        user_type is None
+        and age is not None
+        and age <= 30
+        and "学霸计划" in normalized_question
+        and any(word in normalized_question for word in ["能办理", "可以办理", "能不能", "可以吗", "能办吗"])
+    ):
+        return build_result(
+            f"你的年龄为{age}岁，符合学霸计划“30岁以内”的年龄条件。"
+            "但年龄符合不等于已确认全部办理资格：根据手册，学霸计划面向高校学生。"
+            "如果你目前是在校高校学生，且满足办理页面的其他要求，**可以办理学霸计划**；"
+            "如果不是高校学生，则不能仅凭年龄确认资格。"
+            "请再确认一下你的身份是否为高校学生。"
+        )
+
     # --------------------------------------
     # 第三步：创作者场景
     # --------------------------------------
@@ -266,11 +287,40 @@ def recommend_plan(
             eligibility = "教师身份不等于学霸计划的高校学生资格，当前不推荐具体主套餐。"
 
         else:
+            # 用户只提供预算、尚未说明身份时，先给出条件式信息并追问身份。
+            # 不因其咨询AI套餐就默认其为高校学生。
+            if user_type is None and budget is not None:
+                if budget < 59:
+                    return build_result(
+                        f"你的预算是{budget:g}元/月。手册列出的MobileAI学霸计划最低档为59元/月，"
+                        "包含30,000,000 MT/月，当前预算还差"
+                        f"{59 - budget:g}元。学霸计划面向高校学生，且要求年龄在30岁以内，"
+                        "所以还需要确认你的学生身份和年龄。"
+                        "加油包只能在已有主套餐基础上叠加补充MT，不能作为独立主套餐办理。"
+                        "你目前是高校学生吗？"
+                    )
+                return build_result(
+                    f"你的预算是{budget:g}元/月。若你是高校学生且年龄在30岁以内，"
+                    "可以考虑MobileAI学霸计划：59元/月含30,000,000 MT、"
+                    "79元/月含60,000,000 MT、99元/月含100,000,000 MT。"
+                    "其中99元档在当前预算内，额度最高。"
+                    "但目前还没有确认你的学生身份和年龄，因此这只是条件式方案，"
+                    "不能直接认定你已具备办理资格。请问你是否为高校学生？"
+                )
+
             # “普通个人用户”是已经明确的身份，不应与“身份未提供”混为一谈。
             normalized_user_type = str(user_type or "").strip().lower()
             is_explicit_general_user = normalized_user_type in {
                 "general", "普通用户", "普通个人用户"
             }
+
+            if is_explicit_general_user and "学霸计划" in str(question):
+                return build_result(
+                    "不能仅凭100元预算办理学霸计划。根据手册，**学霸计划面向高校学生**，"
+                    "并要求年龄在30岁以内；你已说明自己是普通用户，因此目前不符合该计划的学生身份条件。"
+                    "预算金额不会替代学生身份资格。若你希望继续了解移动Token，可以告诉我主要使用场景，"
+                    "我再根据手册中已明确的产品和使用方式帮你判断。"
+                )
 
             if is_explicit_general_user:
                 extra_instruction = (
@@ -359,7 +409,10 @@ def recommend_plan(
             "如果你已有主套餐，可以了解加油包用于补充MT消耗。"
         )
 
-    eligibility = "用户年龄符合学霸计划年龄条件。"
+    eligibility = (
+        f"用户年龄为{age}岁，符合学霸计划“30岁以内”的年龄条件。"
+        "回答时必须明确写出“30岁以内”，不能只说年龄符合。"
+    )
 
     # --------------------------------------
     # 第六步：Python进行预算筛选
@@ -448,6 +501,42 @@ def recommend_plan(
 # ==========================================
 # 5. RAG + MoMA生成推荐说明
 # ==========================================
+
+
+
+def build_deterministic_recommendation(eligibility, budget, plans):
+    """MoMA不可用时，依据Python已筛选的套餐数据生成保底回答。"""
+    if not plans:
+        return (
+            "当前模型生成服务暂时不可用，且当前场景没有经过资格确认的可推荐主套餐。"
+            "为避免误导，暂不推荐具体套餐，请稍后重试或以官方办理页面为准。"
+        )
+
+    lines = [
+        f"- **{p['price']}元/月**：{p['mt']:,} MT/月（{p.get('status', '状态未提供')}）"
+        for p in plans
+    ]
+    affordable = [
+        p for p in plans
+        if budget is None or float(p.get("price", 0)) <= float(budget)
+    ]
+    if affordable:
+        selected = max(affordable, key=lambda p: float(p.get("price", 0)))
+        conclusion = (
+            f"在当前预算范围内，最高档可选的是 **{selected['price']}元/月**，"
+            f"包含 **{selected['mt']:,} MT/月**。"
+        )
+    else:
+        conclusion = f"当前没有不超过{budget:g}元预算的候选套餐。"
+
+    return (
+        "模型生成服务暂时不可用，以下根据系统已核验的套餐数据提供简要结果。\n\n"
+        f"**资格判断：** {eligibility}\n\n"
+        "**符合条件的已筛选档位：**\n"
+        + "\n".join(lines)
+        + "\n\n" + conclusion
+        + "\n\n套餐价格、额度及状态以官方办理页面为准。"
+    )
 
 def generate_recommendation(
     question,
@@ -581,19 +670,27 @@ def generate_recommendation(
         },
     ]
 
-    answer = chat(
-        messages,
-        temperature=0.1,
-    )
+    try:
+        answer = chat(messages, temperature=0.1)
+        if not isinstance(answer, str) or not answer.strip():
+            raise RuntimeError("MoMA模型返回了空回答")
+    except Exception as exc:
+        # 模型偶发返回空响应、非JSON响应或网络错误时，不让聊天接口直接500。
+        print(
+            f"[recommend_agent] MoMA生成失败，启用Python规则兜底："
+            f"{type(exc).__name__}: {exc}"
+        )
+        answer = build_deterministic_recommendation(
+            eligibility=eligibility,
+            budget=budget,
+            plans=plans,
+        )
 
     # --------------------------------------
     # 第五步：整理结构化返回数据
     # --------------------------------------
 
-    return build_result(
-        answer=answer,
-        plans=plans,
-    )
+    return build_result(answer=answer, plans=plans)
 
 
 # ==========================================

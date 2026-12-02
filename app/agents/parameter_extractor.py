@@ -449,7 +449,9 @@ def _extract_explicit_budget(question: str) -> int | None:
     """从明确预算表达中提取金额，作为模型提取结果的确定性兜底。"""
     text = (question or "").strip()
     patterns = [
-        r"(?:预算(?:提高到|调整为|改成)?|提高预算到|控制在)\s*(\d+(?:\.\d+)?)\s*(?:元|块钱|块)",
+        # 明确预算语义后允许省略“元”：预算提高到100、预算改成100元
+        r"(?:预算中的|预算里|预算为|预算是|每月预算|月预算|预算)(?:提高到|增加到|调整到|调整为|改成|指|是)?\s*(\d+(?:\.\d+)?)\s*(?:元|块钱|块)?",
+        r"(?:提高预算到|控制在)\s*(\d+(?:\.\d+)?)\s*(?:元|块钱|块)?",
         r"(\d+(?:\.\d+)?)\s*(?:元|块钱|块)\s*(?:预算|以内|左右)",
     ]
     for pattern in patterns:
@@ -459,6 +461,132 @@ def _extract_explicit_budget(question: str) -> int | None:
             if value.is_integer() and value >= 0:
                 return int(value)
     return None
+
+
+
+def _extract_explicit_age(question: str) -> int | None:
+    """只从明确的年龄表达中提取年龄，不把普通数字当成年龄。"""
+    text = (question or "").strip()
+    patterns = [
+        r"(?:年龄改成|年龄调整为|年龄改为|年龄是?|改成|调整为|我今年|今年|现年|我)\s*(?:是)?\s*(\d{1,3})\s*(?:周岁|岁)",
+        r"(\d{1,3})\s*周岁",
+    ]
+    for pattern in patterns:
+        match = re.search(pattern, text)
+        if match:
+            age = int(match.group(1))
+            if 1 <= age <= 120:
+                return age
+    return None
+
+
+def _extract_explicit_user_type(question: str) -> str | None:
+    """提取本轮明确声明的用户身份。"""
+    text = re.sub(r"\s+", "", (question or "")).lower()
+    if any(word in text for word in ["我是大学生", "我是高校学生", "我是学生", "在校大学生", "在校生", "大学生", "大一学生", "大二学生", "大三学生", "大四学生", "本科生", "研究生", "高校在读"]):
+        return "student"
+    if any(word in text for word in ["我是普通用户", "普通用户", "普通个人用户", "非学生用户"]):
+        return "general"
+    if any(word in text for word in ["我是创作者", "我是内容创作者", "我是up主", "我是自媒体"]):
+        return "creator"
+    if any(word in text for word in ["我是开发者", "我是程序员"]):
+        return "developer"
+    if any(word in text for word in ["我是老师", "我是教师"]):
+        return "teacher"
+    return None
+
+
+
+def _extract_model_name(question: str) -> str | None:
+    matches = re.findall(r"DeepSeek[- ]?V[0-9.]+[- ]?Flash|GLM[- ]?[0-9.]+", question, re.IGNORECASE)
+    return ",".join(matches) if matches else None
+
+
+def _extract_input_tokens(question: str) -> int | None:
+    match = re.search(r"([0-9,.]+)\s*(万|亿)?\s*(?:个)?\s*(?:输入)?\s*token", question, re.IGNORECASE)
+    if not match:
+        return None
+    value = float(match.group(1).replace(",", ""))
+    multiplier = {"万": 10_000, "亿": 100_000_000}.get(match.group(2), 1)
+    return int(value * multiplier)
+
+
+def _extract_monthly_mt(question: str) -> int | None:
+    match = re.search(r"(?:月度额度|月度MT|MT额度)(?:为|是|=)?\s*([0-9,]+)", question, re.IGNORECASE)
+    if not match:
+        return None
+    try:
+        return int(match.group(1).replace(",", ""))
+    except ValueError:
+        return None
+
+def _deterministic_profile_result(question: str, history: list | None = None) -> dict | None:
+    """
+    对身份、预算、年龄均有明确表达的套餐推荐画像直接结构化。
+    这类输入无需调用LLM，避免模型接口或JSON格式异常导致整句识别失败。
+    """
+    user_type = _extract_explicit_user_type(question)
+    budget = _extract_explicit_budget(question)
+    age = _extract_explicit_age(question)
+
+    previous_recommendation = False
+    if isinstance(history, list):
+        previous_recommendation = any(
+            isinstance(item, dict)
+            and item.get("role") == "assistant"
+            and any(k in str(item.get("content", "")) for k in ["套餐", "推荐", "学霸计划"])
+            for item in history[-4:]
+        )
+
+    # 明确身份+预算即可进入推荐；年龄缺失时由推荐节点按规则追问。
+    has_profile = user_type is not None and budget is not None
+    # 预算单独出现且明确在询问套餐时，也走推荐流程，避免依赖MoMA识别。
+    # 身份未知时由推荐节点给出条件式说明并追问，不擅自认定学生身份。
+    has_budget_only_request = (
+        budget is not None
+        and any(word in question for word in ["推荐", "套餐", "有什么", "怎么选"])
+    )
+    has_partial_profile = previous_recommendation and any(
+        value is not None for value in (user_type, budget, age)
+    )
+    asks_student_plan_eligibility = (
+        "学霸计划" in question
+        and any(word in question for word in ["能办理", "可以办理", "能不能", "可以吗", "符合资格", "办理资格"])
+        and (age is not None or user_type == "general")
+    )
+
+    if not (
+        has_profile
+        or has_budget_only_request
+        or has_partial_profile
+        or asks_student_plan_eligibility
+    ):
+        return None
+
+    updated_fields = [
+        field for field, value in (
+            ("age", age),
+            ("budget", budget),
+            ("user_type", user_type),
+        )
+        if value is not None
+    ]
+
+    return {
+        "intent": "recommend",
+        "age": age,
+        "budget": budget,
+        "package_price": None,
+        "package_type": "student" if user_type == "student" else None,
+        "model": None,
+        "input_tokens": None,
+        "monthly_mt": None,
+        "user_type": user_type,
+        "usage_scenario": None,
+        "updated_fields": updated_fields,
+        "need_clarification": False,
+        "clarification_question": None,
+    }
 
 
 # ============================================================
@@ -482,6 +610,95 @@ def extract_parameters(
 
     if not isinstance(question, str) or not question.strip():
         return build_fallback_result("请先告诉我你想咨询什么内容。")
+
+    # 对明确的学生身份+预算+年龄画像走确定性提取，不依赖MoMA可用性。
+    deterministic_result = _deterministic_profile_result(question, history)
+    if deterministic_result is not None:
+        return deterministic_result
+
+    # 手册已有确定答案的知识问答直接走 QA，不再调用 MoMA 做无关参数抽取。
+    # 这样可避免模型空响应/意图漂移导致明确问题被误判为 clarify 或 package_query。
+    from app.agents.intent_router import deterministic_knowledge_answer
+    if deterministic_knowledge_answer(question) is not None:
+        return {
+            "intent": "qa", "age": None, "budget": None,
+            "package_price": None, "package_type": None, "model": None,
+            "input_tokens": None, "monthly_mt": None, "user_type": None,
+            "usage_scenario": None, "updated_fields": [],
+            "need_clarification": False, "clarification_question": None,
+        }
+
+    models = _extract_model_name(question)
+    input_tokens = _extract_input_tokens(question)
+    normalized_estimate = re.sub(r"\s+", "", question).lower()
+    if models and input_tokens is not None and any(word in normalized_estimate for word in ["多少mt", "约扣", "消耗", "估算"]):
+        return {
+            "intent": "estimate", "age": None, "budget": None,
+            "package_price": None, "package_type": None, "model": models,
+            "input_tokens": input_tokens, "monthly_mt": _extract_monthly_mt(question),
+            "user_type": None, "usage_scenario": None,
+            "updated_fields": ["model", "input_tokens"],
+            "need_clarification": False, "clarification_question": None,
+        }
+
+    normalized = re.sub(r"\s+", "", question).lower()
+    if "达人计划" in normalized and any(word in normalized for word in ["能办理", "可以办理", "现在能", "能不能办", "可以办吗"]):
+        return {
+            "intent": "rule", "age": None, "budget": None, "package_price": None,
+            "package_type": "creator", "model": None, "input_tokens": None,
+            "monthly_mt": None, "user_type": None, "usage_scenario": None,
+            "updated_fields": [], "need_clarification": False,
+            "clarification_question": None,
+        }
+    if any(word in normalized for word in ["月底没花完", "月底没有花完", "月底没用完", "月底没有用完", "月底没剩下"]):
+        return {
+            "intent": "rule", "age": None, "budget": None, "package_price": None,
+            "package_type": None, "model": None, "input_tokens": None,
+            "monthly_mt": None, "user_type": None, "usage_scenario": None,
+            "updated_fields": [], "need_clarification": False,
+            "clarification_question": None,
+        }
+    if "话费" in normalized and any(word in normalized for word in ["mt", "token", "移动token"]):
+        return {
+            "intent": "rule", "age": None, "budget": None, "package_price": None,
+            "package_type": None, "model": None, "input_tokens": None,
+            "monthly_mt": None, "user_type": None, "usage_scenario": None,
+            "updated_fields": [], "need_clarification": False,
+            "clarification_question": None,
+        }
+    if "不方便提供年龄" in normalized or "暂时不提供年龄" in normalized:
+        return {
+            "intent": "rule", "age": None, "budget": None, "package_price": None,
+            "package_type": "student", "model": None, "input_tokens": None,
+            "monthly_mt": None, "user_type": "student", "usage_scenario": None,
+            "updated_fields": ["user_type"], "need_clarification": False,
+            "clarification_question": None,
+        }
+    if re.search(r"输入token(?:数量)?(?:为|是|=)?0(?:个)?", normalized):
+        return {
+            "intent": "estimate", "age": None, "budget": None, "package_price": None,
+            "package_type": None, "model": _extract_model_name(question),
+            "input_tokens": 0, "monthly_mt": _extract_monthly_mt(question),
+            "user_type": None, "usage_scenario": None,
+            "updated_fields": ["model", "input_tokens"] + (["monthly_mt"] if _extract_monthly_mt(question) is not None else []),
+            "need_clarification": False, "clarification_question": None,
+        }
+
+    # “月底没有用完呢？”依赖前文主题，明确续接为知识问答，避免通用澄清。
+    normalized_question = re.sub(r"\s+", "", question)
+    history_text = "\n".join(
+        str(item.get("content", "")) for item in (history or [])[-6:]
+        if isinstance(item, dict)
+    )
+    if any(term in normalized_question for term in ["月底没有用完", "月底没用完", "没用完呢", "没有用完呢"]):
+        if any(term in history_text for term in ["MT", "移动Token", "月底", "清零", "会员兑换"]):
+            return {
+                "intent": "qa", "age": None, "budget": None,
+                "package_price": None, "package_type": None, "model": None,
+                "input_tokens": None, "monthly_mt": None, "user_type": None,
+                "usage_scenario": None, "updated_fields": [],
+                "need_clarification": False, "clarification_question": None,
+            }
 
     messages = [
         {
@@ -538,10 +755,19 @@ def extract_parameters(
 
         # 明确预算金额由当前句子的货币语义兜底。
         explicit_budget = _extract_explicit_budget(question)
+        explicit_age = _extract_explicit_age(question)
         if explicit_budget is not None:
             result["budget"] = explicit_budget
             if "budget" not in result["updated_fields"]:
                 result["updated_fields"].append("budget")
+        if explicit_age is not None:
+            result["age"] = explicit_age
+            if "age" not in result["updated_fields"]:
+                result["updated_fields"].append("age")
+            # “年龄改成28岁”中的28只能更新年龄，不能被模型误当作预算。
+            if explicit_budget is None:
+                result["budget"] = None
+                result["updated_fields"] = [f for f in result["updated_fields"] if f != "budget"]
 
         # 兜底：模型有提取出明确非空参数却漏写 updated_fields 时，
         # 将这些非空字段视为本轮更新；null 仍只在模型明确标记时清除。
